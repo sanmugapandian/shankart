@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Products - ShanKart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <style>
+        body{font-family:'Segoe UI',sans-serif;background:#f8fafc}
+        .navbar{background:#1e293b!important;position:sticky;top:0;z-index:1000}
+        .logo{color:#f97316;font-weight:900;font-size:1.5rem}
+        .logo span{color:#3b82f6}
+        .btn-primary{background:#f97316;border-color:#f97316}
+        .btn-primary:hover{background:#ea580c;border-color:#ea580c}
+        .product-card{border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden;transition:.3s}
+        .product-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+        .product-card img{height:190px;object-fit:cover;width:100%}
+        .stars{color:#f59e0b}
+        .cart-badge{background:#f97316;color:#fff;border-radius:50%;padding:0 6px;font-size:.7rem;position:relative;top:-8px}
+        .filter-card{background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+        .toast-container{position:fixed;top:80px;right:20px;z-index:9999}
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}"><span class="logo">Shan<span>Kart</span></span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+            <form class="d-flex mx-auto" th:action="@{/products}" method="get" style="width:45%">
+                <input class="form-control me-2" name="search" placeholder="Search products…" th:value="${searchQuery}"/>
+                <input type="hidden" name="category" th:value="${selectedCategory}" th:if="${selectedCategory != null}"/>
+                <button class="btn btn-warning" type="submit"><i class="fa fa-search"></i></button>
+            </form>
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item" th:if="${userId != null}">
+                    <a class="nav-link" th:href="@{/wishlist}"><i class="fa fa-heart"></i><span class="cart-badge" th:text="${wishlistCount}">0</span></a>
+                </li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <a class="nav-link" th:href="@{/cart}"><i class="fa fa-shopping-cart"></i><span class="cart-badge" id="cartBadge" th:text="${cartCount}">0</span></a>
+                </li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fa fa-user-circle me-1"></i><span th:text="${userName}">User</span></a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" th:href="@{/profile}">My Profile</a></li>
+                            <li><a class="dropdown-item" th:href="@{/orders}">My Orders</a></li>
+                            <li><hr class="dropdown-divider"/></li>
+                            <li><a class="dropdown-item text-danger" th:href="@{/logout}">Logout</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item" th:if="${userId == null}">
+                    <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Login</a>
+                </li>
+                <li class="nav-item" th:if="${userId == null}">
+                    <a class="btn btn-warning btn-sm" th:href="@{/register}">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="toast-container" id="toastBox"></div>
+
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Sidebar Filters -->
+        <div class="col-md-3">
+            <div class="filter-card p-3 mb-3">
+                <h6 class="fw-bold mb-3"><i class="fa fa-filter me-2 text-primary"></i>Categories</h6>
+                <div class="list-group list-group-flush">
+                    <a th:href="@{/products}" class="list-group-item list-group-item-action"
+                       th:classappend="${selectedCategory == null} ? 'active' : ''">All Products</a>
+                    <a th:each="cat : ${categories}"
+                       th:href="@{/products(category=${cat.id})}"
+                       th:text="${cat.name}"
+                       class="list-group-item list-group-item-action"
+                       th:classappend="${selectedCategory != null and selectedCategory == cat.id} ? 'active' : ''">Category</a>
+                </div>
+            </div>
+            <div class="filter-card p-3">
+                <h6 class="fw-bold mb-3"><i class="fa fa-sort me-2 text-primary"></i>Sort By</h6>
+                <div class="d-grid gap-2">
+                    <a th:href="@{/products(category=${selectedCategory}, search=${searchQuery}, sort='price_asc')}"
+                       class="btn btn-sm btn-outline-secondary" th:classappend="${sortOrder == 'price_asc'} ? 'active' : ''">Price: Low to High</a>
+                    <a th:href="@{/products(category=${selectedCategory}, search=${searchQuery}, sort='price_desc')}"
+                       class="btn btn-sm btn-outline-secondary" th:classappend="${sortOrder == 'price_desc'} ? 'active' : ''">Price: High to Low</a>
+                    <a th:href="@{/products(category=${selectedCategory}, search=${searchQuery}, sort='name')}"
+                       class="btn btn-sm btn-outline-secondary" th:classappend="${sortOrder == 'name'} ? 'active' : ''">Name A-Z</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold">
+                    <span th:if="${searchQuery != null and !searchQuery.isEmpty()}">Results for "<span th:text="${searchQuery}"></span>"</span>
+                    <span th:if="${searchQuery == null or searchQuery.isEmpty()}">All Products</span>
+                    <small class="text-muted ms-2" style="font-size:.85rem">(<span th:text="${products.size()}">0</span> items)</small>
+                </h5>
+            </div>
+
+            <div th:if="${products.isEmpty()}" class="text-center py-5">
+                <i class="fa fa-search fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No products found</h5>
+                <a th:href="@{/products}" class="btn btn-primary mt-2">Browse All</a>
+            </div>
+
+            <div class="row g-3" th:if="${!products.isEmpty()}">
+                <div class="col-6 col-md-4" th:each="p : ${products}">
+                    <div class="product-card card h-100">
+                        <div class="position-relative">
+                            <img th:src="${p.image}" th:alt="${p.name}" loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'"/>
+                            <span th:if="${p.badge != null and !p.badge.isEmpty()}"
+                                  class="badge position-absolute top-0 start-0 m-2"
+                                  th:classappend="${p.badge == 'Hot' ? 'bg-danger' : (p.badge == 'New' ? 'bg-primary' : 'bg-success')}"
+                                  th:text="${p.badge}"></span>
+                            <button class="btn btn-sm btn-light position-absolute top-0 end-0 m-2 rounded-circle wishlist-btn"
+                                    th:data-id="${p.id}" th:if="${userId != null}" title="Add to Wishlist">
+                                <i class="fa fa-heart text-muted"></i>
+                            </button>
+                        </div>
+                        <div class="card-body d-flex flex-column p-3">
+                            <small class="text-muted" th:text="${p.category?.name}">Category</small>
+                            <h6 class="card-title fw-bold mt-1 mb-1" style="font-size:.9rem" th:text="${p.name}">Product</h6>
+                            <div class="stars mb-1" style="font-size:.75rem">
+                                <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i>
+                                <span class="text-muted" th:text="${p.rating}">4.5</span>
+                            </div>
+                            <div class="mt-auto">
+                                <div class="d-flex align-items-center gap-1 mb-2 flex-wrap">
+                                    <span class="fw-bold" style="color:#f97316">₹<span th:text="${#numbers.formatDecimal(p.effectivePrice,0,'COMMA',0,'POINT')}">0</span></span>
+                                    <small class="text-muted text-decoration-line-through" th:if="${p.discount > 0}">₹<span th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')}">0</span></small>
+                                    <span class="badge bg-success" th:if="${p.discount > 0}" style="font-size:.65rem"><span th:text="${#numbers.formatDecimal(p.discount,0,'POINT',0,'POINT')}">0</span>% OFF</span>
+                                </div>
+                                <div class="d-grid gap-1">
+                                    <a th:href="@{/product/{id}(id=${p.id})}" class="btn btn-primary btn-sm"><i class="fa fa-eye me-1"></i>View</a>
+                                    <button class="btn btn-outline-primary btn-sm add-to-cart-btn" th:data-id="${p.id}" th:if="${userId != null}">
+                                        <i class="fa fa-cart-plus me-1"></i>Add to Cart
+                                    </button>
+                                    <a th:href="@{/login}" class="btn btn-outline-secondary btn-sm" th:if="${userId == null}">Login to Buy</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="py-4 mt-4" style="background:#1e293b;color:#94a3b8">
+    <div class="container text-center">
+        <p class="mb-0">© 2024 <span style="color:#f97316;font-weight:700">ShanKart™</span> — All rights reserved</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showToast(msg, type='success'){
+    const t=document.createElement('div');
+    t.className=`alert alert-${type} alert-dismissible fade show shadow`;
+    t.innerHTML=`${msg}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+    document.getElementById('toastBox').appendChild(t);
+    setTimeout(()=>t.remove(),3000);
+}
+document.querySelectorAll('.add-to-cart-btn').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+        const res=await fetch('/cart/add',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`productId=${btn.dataset.id}&quantity=1`});
+        const d=await res.json();
+        if(d.success){showToast('<i class="fa fa-check me-2"></i>'+d.message);document.getElementById('cartBadge').textContent=d.cartCount;}
+        else showToast(d.message,'warning');
+    });
+});
+document.querySelectorAll('.wishlist-btn').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+        const res=await fetch('/wishlist/toggle',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`productId=${btn.dataset.id}`});
+        const d=await res.json();
+        if(d.success){showToast(d.message);btn.querySelector('i').style.color=d.added?'#f97316':'#6b7280';}
+    });
+});
+</script>
+</body>
+</html>

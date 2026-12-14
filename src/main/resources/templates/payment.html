@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Payment - ShanKart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <style>
+        body{font-family:'Segoe UI',sans-serif;background:#f1f5f9}
+        .navbar{background:#1e293b!important}
+        .logo{color:#f97316;font-weight:900;font-size:1.5rem}.logo span{color:#3b82f6}
+        .payment-card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.1);padding:28px}
+        .tab-btn{border:2px solid #e2e8f0;border-radius:12px;padding:14px 10px;cursor:pointer;transition:.2s;background:#fff;width:100%;text-align:center}
+        .tab-btn:hover{border-color:#f97316;background:#fff7ed}
+        .tab-btn.active{border-color:#f97316;background:linear-gradient(135deg,#fff7ed,#fed7aa);color:#ea580c}
+        .tab-btn i{font-size:1.5rem;display:block;margin-bottom:6px}
+        .payment-tab{display:none}.payment-tab.active{display:block}
+        .summary-card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.1);padding:24px;position:sticky;top:80px}
+        .summary-item img{width:50px;height:50px;object-fit:contain;border-radius:8px;background:#f8fafc}
+        .btn-primary{background:#f97316;border-color:#f97316}.btn-primary:hover{background:#ea580c;border-color:#ea580c}
+        .form-control:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.15)}
+        .secure-badge{background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px}
+        .upi-qr{background:#f8fafc;border:2px dashed #cbd5e1;border-radius:12px;padding:30px;text-align:center}
+        .card-input{font-family:'Courier New',monospace;letter-spacing:2px;font-size:1.1rem}
+        .card-visual{background:linear-gradient(135deg,#1e293b,#334155);border-radius:16px;padding:24px;color:#fff;min-height:160px;margin-bottom:20px}
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark" style="position:sticky;top:0;z-index:1000">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}"><span class="logo">Shan<span>Kart</span></span></a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" th:href="@{/cart}"><i class="fa fa-shopping-cart me-1"></i>Cart</a></li>
+            <li class="nav-item"><span class="nav-link" th:text="${userName}"><i class="fa fa-user me-1"></i>User</span></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/cart}" class="text-decoration-none">Cart</a></li>
+            <li class="breadcrumb-item active">Payment</li>
+        </ol>
+    </nav>
+
+    <!-- Progress bar -->
+    <div class="d-flex align-items-center gap-2 mb-4">
+        <span class="badge bg-success px-3 py-2"><i class="fa fa-check me-1"></i>Cart</span>
+        <div style="flex:1;height:3px;background:#e2e8f0"><div style="height:100%;width:100%;background:#f97316"></div></div>
+        <span class="badge px-3 py-2" style="background:#f97316"><i class="fa fa-credit-card me-1"></i>Payment</span>
+        <div style="flex:1;height:3px;background:#e2e8f0"></div>
+        <span class="badge bg-secondary px-3 py-2"><i class="fa fa-check-circle me-1"></i>Confirm</span>
+    </div>
+
+    <form th:action="@{/process-payment}" method="post" id="paymentForm">
+        <input type="hidden" name="grandTotal" th:value="${grandTotal}" id="hiddenGrandTotal"/>
+        <input type="hidden" name="paymentMethod" id="hiddenPaymentMethod" value="Credit Card"/>
+        <input type="hidden" name="buyNowProductId" th:value="${buyNowProductId}" th:if="${buyNowProductId != null}"/>
+        <input type="hidden" name="buyNowQty" th:value="${buyNowQty}" th:if="${buyNowProductId != null}"/>
+        <input type="hidden" name="couponCode" th:value="${couponCode}"/>
+
+        <div class="row g-4">
+            <!-- LEFT: Payment Options -->
+            <div class="col-lg-7">
+
+                <!-- Payment Method Tabs -->
+                <div class="payment-card mb-4">
+                    <h5 class="fw-bold mb-3"><i class="fa fa-credit-card me-2 text-primary" style="color:#f97316!important"></i>Choose Payment Method</h5>
+                    <div class="row g-2 mb-4" id="paymentTabs">
+                        <div class="col-3">
+                            <div class="tab-btn active" data-tab="card" data-method="Credit Card" onclick="switchTab(this)">
+                                <i class="fa fa-credit-card"></i><small>Card</small>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="tab-btn" data-tab="upi" data-method="UPI" onclick="switchTab(this)">
+                                <i class="fa fa-qrcode"></i><small>UPI</small>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="tab-btn" data-tab="netbanking" data-method="NetBanking" onclick="switchTab(this)">
+                                <i class="fa fa-university"></i><small>Net Banking</small>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="tab-btn" data-tab="cod" data-method="Cash on Delivery" onclick="switchTab(this)">
+                                <i class="fa fa-money-bill-wave"></i><small>COD</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Tab -->
+                    <div class="payment-tab active" id="tab-card">
+                        <div class="card-visual" id="cardVisual">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div style="font-size:.75rem;opacity:.7">ShanKart™ Card</div>
+                                <i class="fa fa-credit-card fa-lg"></i>
+                            </div>
+                            <div style="font-size:1.3rem;letter-spacing:3px;font-weight:300" id="cardNumDisplay">**** **** **** ****</div>
+                            <div class="d-flex justify-content-between mt-3">
+                                <div><div style="font-size:.6rem;opacity:.6">CARD HOLDER</div><div id="cardNameDisplay" style="font-size:.9rem">YOUR NAME</div></div>
+                                <div><div style="font-size:.6rem;opacity:.6">EXPIRES</div><div id="cardExpDisplay" style="font-size:.9rem">MM/YY</div></div>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Card Number</label>
+                                <input type="text" class="form-control card-input" id="cardNum" maxlength="19" placeholder="1234 5678 9012 3456" oninput="formatCard(this)"/>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Cardholder Name</label>
+                                <input type="text" class="form-control" id="cardName" placeholder="Name as on card" oninput="document.getElementById('cardNameDisplay').textContent=this.value.toUpperCase()||'YOUR NAME'"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold">Expiry Date</label>
+                                <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" oninput="this.value=this.value.replace(/[^0-9/]/g,'');document.getElementById('cardExpDisplay').textContent=this.value||'MM/YY'"/>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold">CVV</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="cvv" placeholder="***" maxlength="3"/>
+                                    <span class="input-group-text"><i class="fa fa-question-circle text-muted" title="3-digit code on back"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI Tab -->
+                    <div class="payment-tab" id="tab-upi">
+                        <div class="upi-qr mb-4">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=shankart@okaxis&pn=ShanKart&am=[[${grandTotal}]]&cu=INR" alt="UPI QR Code" style="width:180px"/>
+                            <div class="mt-3 fw-bold">Scan &amp; Pay with any UPI App</div>
+                            <small class="text-muted">Google Pay • PhonePe • Paytm • BHIM</small>
+                        </div>
+                        <div class="text-center text-muted my-3">— OR pay using UPI ID —</div>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa fa-at"></i></span>
+                            <input type="text" class="form-control" placeholder="yourname@okaxis / 9876543210@upi"/>
+                            <button type="button" class="btn btn-outline-primary" onclick="showToast('UPI ID verified!','success')">Verify</button>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <span class="badge bg-success me-2">✓ Google Pay</span>
+                            <span class="badge bg-secondary me-2">PhonePe</span>
+                            <span class="badge bg-info me-2">Paytm</span>
+                            <span class="badge bg-primary">BHIM</span>
+                        </div>
+                    </div>
+
+                    <!-- NetBanking Tab -->
+                    <div class="payment-tab" id="tab-netbanking">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Select Your Bank</label>
+                                <select class="form-select form-select-lg">
+                                    <option value="">-- Select Bank --</option>
+                                    <option>HDFC Bank</option>
+                                    <option>State Bank of India (SBI)</option>
+                                    <option>ICICI Bank</option>
+                                    <option>Axis Bank</option>
+                                    <option>Kotak Mahindra Bank</option>
+                                    <option>Punjab National Bank</option>
+                                    <option>Bank of Baroda</option>
+                                    <option>Canara Bank</option>
+                                    <option>IndusInd Bank</option>
+                                    <option>Yes Bank</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Net Banking User ID</label>
+                                <input type="text" class="form-control" placeholder="Enter your customer ID / user ID"/>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Password</label>
+                                <input type="password" class="form-control" placeholder="Net Banking password"/>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mt-3 small"><i class="fa fa-info-circle me-1"></i>You will be redirected to your bank's secure portal.</div>
+                    </div>
+
+                    <!-- COD Tab -->
+                    <div class="payment-tab" id="tab-cod">
+                        <div class="text-center py-4">
+                            <i class="fa fa-money-bill-wave fa-4x text-success mb-3"></i>
+                            <h5 class="fw-bold">Cash on Delivery</h5>
+                            <p class="text-muted">Pay when your order arrives at your doorstep.</p>
+                            <div class="row g-3 mt-2 text-start">
+                                <div class="col-6"><div class="p-3 bg-light rounded"><i class="fa fa-check-circle text-success me-2"></i>No advance payment</div></div>
+                                <div class="col-6"><div class="p-3 bg-light rounded"><i class="fa fa-check-circle text-success me-2"></i>Pay on delivery</div></div>
+                                <div class="col-6"><div class="p-3 bg-light rounded"><i class="fa fa-check-circle text-success me-2"></i>Easy returns</div></div>
+                                <div class="col-6"><div class="p-3 bg-light rounded"><i class="fa fa-check-circle text-success me-2"></i>COD charges: FREE</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Address -->
+                <div class="payment-card">
+                    <h5 class="fw-bold mb-3"><i class="fa fa-map-marker-alt me-2" style="color:#f97316"></i>Delivery Address</h5>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text" class="form-control" th:value="${userName}" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">PIN Code</label>
+                            <input type="text" class="form-control" placeholder="6-digit PIN" maxlength="6"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Complete Address</label>
+                            <textarea class="form-control" name="address" rows="3" placeholder="House No., Street, Area, City, State" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Order Summary -->
+            <div class="col-lg-5">
+                <div class="summary-card">
+                    <h5 class="fw-bold mb-3"><i class="fa fa-receipt me-2" style="color:#f97316"></i>Order Summary</h5>
+                    <div th:each="item : ${cartItems}" class="d-flex align-items-center gap-3 mb-3">
+                        <img class="summary-item" th:src="${item.product.image}"
+                             th:alt="${item.product.name}"
+                             onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200'"/>
+                        <div class="flex-grow-1">
+                            <div class="small fw-bold" th:text="${item.product.name}">Product</div>
+                            <div class="small text-muted">Qty: <span th:text="${item.quantity}">1</span></div>
+                        </div>
+                        <div class="fw-bold small">₹<span th:text="${#numbers.formatDecimal(item.product.effectivePrice * item.quantity,0,'COMMA',0,'POINT')}">0</span></div>
+                    </div>
+
+                    <hr/>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span>₹<span th:text="${#numbers.formatDecimal(subtotal,0,'COMMA',0,'POINT')}">0</span></span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 text-success" th:if="${discount > 0}">
+                        <span>Discount <span th:if="${couponCode != null and !couponCode.isEmpty()}">(«<span th:text="${couponCode}"></span>»)</span></span>
+                        <span>-₹<span th:text="${#numbers.formatDecimal(discount,0,'COMMA',0,'POINT')}">0</span></span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Delivery</span>
+                        <span th:if="${delivery == 0}" class="text-success fw-bold">FREE</span>
+                        <span th:if="${delivery > 0}">₹<span th:text="${delivery}">49</span></span>
+                    </div>
+                    <hr/>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5">Grand Total</span>
+                        <span class="fw-bold fs-4" style="color:#f97316">₹<span th:text="${#numbers.formatDecimal(grandTotal,0,'COMMA',0,'POINT')}">0</span></span>
+                    </div>
+
+                    <div class="secure-badge mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa fa-shield-alt text-success fa-lg"></i>
+                            <div>
+                                <div class="fw-bold small">100% Secure Checkout</div>
+                                <div class="text-muted" style="font-size:.75rem">SSL encrypted · PCI DSS compliant</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold fs-5">
+                        <i class="fa fa-lock me-2"></i>Pay ₹<span th:text="${#numbers.formatDecimal(grandTotal,0,'COMMA',0,'POINT')}">0</span>
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Accepted: </small>
+                        <i class="fa fa-cc-visa fa-lg ms-1 text-primary"></i>
+                        <i class="fa fa-cc-mastercard fa-lg ms-1 text-danger"></i>
+                        <i class="fa fa-cc-rupay fa-lg ms-1 text-success"></i>
+                        <i class="fa fa-qrcode fa-lg ms-1 text-secondary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="toast-container" id="toastBox" style="position:fixed;top:80px;right:20px;z-index:9999"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showToast(msg, type='success'){
+    const t=document.createElement('div');
+    t.className=`alert alert-${type} alert-dismissible fade show shadow`;
+    t.innerHTML=`${msg}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+    document.getElementById('toastBox').appendChild(t);
+    setTimeout(()=>t.remove(),3000);
+}
+
+function switchTab(el){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.payment-tab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-'+el.dataset.tab).classList.add('active');
+    document.getElementById('hiddenPaymentMethod').value = el.dataset.method;
+}
+
+function formatCard(input){
+    let v = input.value.replace(/\D/g,'').substring(0,16);
+    let parts = [];
+    for(let i=0; i<v.length; i+=4) parts.push(v.substring(i,i+4));
+    input.value = parts.join(' ');
+    // Update visual
+    let display = parts.join(' ');
+    while(display.replace(/\s/g,'').length < 16){
+        if(display.length > 0 && (display.length+1) % 5 !== 0) display += '*';
+        else if(display.length > 0) display += ' ';
+        else display = '*';
+        if(display.length > 19) break;
+    }
+    document.getElementById('cardNumDisplay').textContent = input.value || '**** **** **** ****';
+}
+
+// Form validation
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+    const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+    if(activeTab === 'card'){
+        const num = document.getElementById('cardNum').value.replace(/\s/g,'');
+        if(num.length < 16){ e.preventDefault(); showToast('Please enter a valid 16-digit card number','warning'); return; }
+        const cvv = document.getElementById('cvv').value;
+        if(cvv.length < 3){ e.preventDefault(); showToast('Please enter a valid CVV','warning'); return; }
+    }
+    showToast('<i class="fa fa-spinner fa-spin me-2"></i>Processing payment…');
+});
+</script>
+</body>
+</html>

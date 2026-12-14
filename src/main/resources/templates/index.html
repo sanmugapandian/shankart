@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ShanKart - Shop Smarter, Live Better</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        :root{--primary:#f97316;--primary-dark:#ea580c;--secondary:#1e293b}
+        body{font-family:'Segoe UI',sans-serif;background:#f8fafc}
+        .navbar-brand sup{color:#3b82f6;font-size:.6rem}
+        .hero{background:linear-gradient(135deg,#1e293b 0%,#0f172a 50%,#1e3a5f 100%);min-height:88vh;display:flex;align-items:center}
+        .hero-badge{background:rgba(249,115,22,.15);color:#f97316;border:1px solid #f97316;border-radius:20px;padding:6px 16px;font-size:.85rem;display:inline-block;margin-bottom:20px}
+        .hero h1{font-size:3.2rem;font-weight:800;color:#fff;line-height:1.2}
+        .hero h1 span{color:#f97316}
+        .hero p{color:#94a3b8;font-size:1.1rem}
+        .hero-img-card{background:#1e3a5f;border-radius:16px;padding:24px;color:#fff;text-align:center}
+        .hero-img-card img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+        .section-title{font-size:1.8rem;font-weight:700;color:#1e293b}
+        .category-card{border-radius:16px;padding:28px 20px;text-align:center;color:#fff;cursor:pointer;transition:.3s;border:none;text-decoration:none}
+        .category-card:hover{transform:scale(1.05);color:#fff}
+        .category-card i{font-size:2rem}
+        .product-card{border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden;transition:.3s}
+        .product-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+        .product-card img{height:200px;object-fit:cover;width:100%}
+        .badge-hot{background:#f97316}
+        .badge-new{background:#3b82f6}
+        .badge-sale{background:#10b981}
+        .cart-badge{background:#f97316;color:#fff;border-radius:50%;padding:0 6px;font-size:.7rem;position:relative;top:-8px}
+        .btn-primary{background:#f97316;border-color:#f97316}
+        .btn-primary:hover{background:#ea580c;border-color:#ea580c}
+        .stars{color:#f59e0b}
+        footer{background:#1e293b;color:#94a3b8}
+        footer a{color:#94a3b8;text-decoration:none}
+        footer a:hover{color:#f97316}
+        .toast-container{position:fixed;top:80px;right:20px;z-index:9999}
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:#1e293b;position:sticky;top:0;z-index:1000">
+    <div class="container">
+        <a class="navbar-brand fw-800" th:href="@{/}">
+            <span style="color:#f97316;font-weight:900;font-size:1.7rem">Shan</span><span style="color:#3b82f6;font-weight:900;font-size:1.7rem">Kart</span><sup style="color:#f97316;font-size:.55rem">™</sup>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <form class="d-flex mx-auto" th:action="@{/products}" method="get" style="width:42%">
+                <input class="form-control me-2" name="search" placeholder="Search products, brands…"/>
+                <button class="btn btn-warning px-3" type="submit"><i class="fa fa-search"></i></button>
+            </form>
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item"><a class="nav-link" th:href="@{/products}"><i class="fa fa-store me-1"></i>Shop</a></li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <a class="nav-link" th:href="@{/wishlist}"><i class="fa fa-heart"></i><span class="cart-badge" th:text="${wishlistCount}">0</span></a>
+                </li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <a class="nav-link" th:href="@{/cart}"><i class="fa fa-shopping-cart"></i><span class="cart-badge" id="cartBadge" th:text="${cartCount}">0</span></a>
+                </li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fa fa-user-circle me-1"></i><span th:text="${userName}">User</span></a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" th:href="@{/profile}"><i class="fa fa-user me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" th:href="@{/orders}"><i class="fa fa-box me-2"></i>My Orders</a></li>
+                            <li><a class="dropdown-item" th:href="@{/wishlist}"><i class="fa fa-heart me-2"></i>Wishlist</a></li>
+                            <li><hr class="dropdown-divider"/></li>
+                            <li><a class="dropdown-item text-danger" th:href="@{/logout}"><i class="fa fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item" th:if="${userId == null}">
+                    <a class="btn btn-outline-light btn-sm" th:href="@{/login}"><i class="fa fa-sign-in-alt me-1"></i>Login</a>
+                </li>
+                <li class="nav-item" th:if="${userId == null}">
+                    <a class="btn btn-warning btn-sm fw-bold" th:href="@{/register}">Register Free</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastBox"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="hero-badge"><i class="fa fa-bolt me-2"></i>🎉 Welcome to ShanKart — India's Favourite Store</div>
+                <h1>Shop Smarter,<br/><span>Live Better.</span></h1>
+                <p class="mt-3">Discover 1000+ products across Electronics, Fashion, Home &amp; more — all at unbeatable prices.</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a th:href="@{/products}" class="btn btn-primary btn-lg px-4 py-2 fw-bold"><i class="fa fa-shopping-bag me-2"></i>Shop Now</a>
+                    <a th:href="@{/register}" th:if="${userId == null}" class="btn btn-outline-light btn-lg px-4 py-2">Join Free</a>
+                    <a th:href="@{/orders}" th:if="${userId != null}" class="btn btn-outline-light btn-lg px-4 py-2"><i class="fa fa-box me-2"></i>My Orders</a>
+                </div>
+                <div class="row mt-5 g-3">
+                    <div class="col-4 text-center">
+                        <div style="color:#f97316;font-size:1.5rem;font-weight:800">51+</div>
+                        <div style="color:#64748b;font-size:.8rem">Products</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div style="color:#f97316;font-size:1.5rem;font-weight:800">8</div>
+                        <div style="color:#64748b;font-size:.8rem">Categories</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div style="color:#f97316;font-size:1.5rem;font-weight:800">Free</div>
+                        <div style="color:#64748b;font-size:.8rem">Delivery ₹499+</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6"><div class="hero-img-card"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200" alt="Laptop"/><div class="mt-2 fw-bold">Laptops</div><small class="text-warning">From ₹35,999</small></div></div>
+                    <div class="col-6"><div class="hero-img-card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200" alt="Phone"/><div class="mt-2 fw-bold">Mobiles</div><small class="text-warning">From ₹8,999</small></div></div>
+                    <div class="col-6"><div class="hero-img-card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" alt="Shoes"/><div class="mt-2 fw-bold">Footwear</div><small class="text-warning">From ₹999</small></div></div>
+                    <div class="col-6"><div class="hero-img-card"><img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=200" alt="Watch"/><div class="mt-2 fw-bold">Watches</div><small class="text-warning">From ₹1,499</small></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title text-center mb-4">Shop by Category</h2>
+        <div class="row g-3">
+            <div class="col-6 col-md-3" th:each="cat : ${categories}">
+                <a th:href="@{/products(category=${cat.id})}" class="category-card d-block" th:style="'background:' + ${cat.color}">
+                    <i class="fa me-1" th:classappend="${cat.icon}"></i>
+                    <div class="fw-bold mt-2" th:text="${cat.name}">Category</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title">✨ Featured Products</h2>
+            <a th:href="@{/products}" class="btn btn-outline-primary">View All <i class="fa fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-3" th:each="p : ${featured}">
+                <div class="product-card card h-100">
+                    <div class="position-relative">
+                        <img th:src="${p.image}" th:alt="${p.name}" loading="lazy"
+                             onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'"/>
+                        <span th:if="${p.badge != null and !p.badge.isEmpty()}"
+                              class="badge position-absolute top-0 start-0 m-2"
+                              th:classappend="${p.badge == 'Hot' ? 'badge-hot' : (p.badge == 'New' ? 'badge-new' : 'badge-sale')}"
+                              th:text="${p.badge}">Hot</span>
+                        <button class="btn btn-sm btn-light position-absolute top-0 end-0 m-2 rounded-circle wishlist-btn"
+                                th:data-id="${p.id}" th:if="${userId != null}">
+                            <i class="fa fa-heart text-muted"></i>
+                        </button>
+                    </div>
+                    <div class="card-body d-flex flex-column p-3">
+                        <small class="text-muted" th:text="${p.category?.name}">Category</small>
+                        <h6 class="card-title mt-1 fw-bold" th:text="${p.name}">Product</h6>
+                        <div class="stars mb-1">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i>
+                            <small class="text-muted ms-1" th:text="${p.rating}">4.5</small>
+                        </div>
+                        <div class="mt-auto">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="fw-bold text-primary" style="color:#f97316!important">
+                                    ₹<span th:text="${#numbers.formatDecimal(p.effectivePrice,0,'COMMA',0,'POINT')}">0</span>
+                                </span>
+                                <small class="text-muted text-decoration-line-through" th:if="${p.discount > 0}">
+                                    ₹<span th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')}">0</span>
+                                </small>
+                                <span class="badge bg-success" th:if="${p.discount > 0}">
+                                    <span th:text="${#numbers.formatDecimal(p.discount,0,'POINT',0,'POINT')}">0</span>% OFF
+                                </span>
+                            </div>
+                            <div class="d-grid gap-1">
+                                <a th:href="@{/product/{id}(id=${p.id})}" class="btn btn-primary btn-sm"><i class="fa fa-eye me-1"></i>View Details</a>
+                                <button class="btn btn-outline-primary btn-sm add-to-cart-btn" th:data-id="${p.id}" th:if="${userId != null}">
+                                    <i class="fa fa-cart-plus me-1"></i>Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY SHANKART -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title text-center mb-4">Why ShanKart?</h2>
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3"><div class="p-3"><i class="fa fa-truck fa-2x text-primary mb-2"></i><h6 class="fw-bold">Free Delivery</h6><small class="text-muted">On orders above ₹499</small></div></div>
+            <div class="col-6 col-md-3"><div class="p-3"><i class="fa fa-undo fa-2x text-success mb-2"></i><h6 class="fw-bold">Easy Returns</h6><small class="text-muted">7-day hassle-free return</small></div></div>
+            <div class="col-6 col-md-3"><div class="p-3"><i class="fa fa-shield-alt fa-2x text-warning mb-2"></i><h6 class="fw-bold">Secure Payment</h6><small class="text-muted">100% safe checkout</small></div></div>
+            <div class="col-6 col-md-3"><div class="p-3"><i class="fa fa-headset fa-2x text-danger mb-2"></i><h6 class="fw-bold">24/7 Support</h6><small class="text-muted">Always here for you</small></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- COUPON BANNER -->
+<section class="py-4" style="background:linear-gradient(90deg,#f97316,#ea580c)">
+    <div class="container text-center text-white">
+        <h4 class="fw-bold"><i class="fa fa-tag me-2"></i>Use coupon <strong>SHANKART10</strong> for 10% OFF or <strong>WELCOME200</strong> for ₹200 OFF!</h4>
+        <a th:href="@{/products}" class="btn btn-light btn-sm mt-2 fw-bold">Shop Now</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-5 mt-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 style="color:#f97316;font-weight:800">ShanKart™</h5>
+                <p class="small">India's favourite online shopping destination. Quality products, unbeatable prices.</p>
+            </div>
+            <div class="col-md-2">
+                <h6 class="text-white">Shop</h6>
+                <ul class="list-unstyled small">
+                    <li><a th:href="@{/products}">All Products</a></li>
+                    <li><a th:href="@{/products(category=1)}">Electronics</a></li>
+                    <li><a th:href="@{/products(category=2)}">Clothing</a></li>
+                </ul>
+            </div>
+            <div class="col-md-2">
+                <h6 class="text-white">Account</h6>
+                <ul class="list-unstyled small">
+                    <li><a th:href="@{/login}">Login</a></li>
+                    <li><a th:href="@{/register}">Register</a></li>
+                    <li><a th:href="@{/orders}">My Orders</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="text-white">Contact</h6>
+                <p class="small"><i class="fa fa-envelope me-2"></i>support@shankart.com</p>
+                <p class="small"><i class="fa fa-phone me-2"></i>+91 98765 43210</p>
+                <p class="small"><i class="fa fa-map-marker-alt me-2"></i>Chennai, Tamil Nadu, India</p>
+            </div>
+        </div>
+        <hr style="border-color:#334155"/>
+        <p class="text-center small mb-0">© 2024 ShanKart™ — All rights reserved | Made with ❤️ in India</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/script.js}"></script>
+<script>
+function showToast(msg, type='success'){
+    const t=document.createElement('div');
+    t.className=`alert alert-${type} alert-dismissible fade show shadow`;
+    t.innerHTML=`${msg}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+    document.getElementById('toastBox').appendChild(t);
+    setTimeout(()=>t.remove(),3000);
+}
+// Add to Cart AJAX
+document.querySelectorAll('.add-to-cart-btn').forEach(btn=>{
+    btn.addEventListener('click',async ()=>{
+        const id=btn.dataset.id;
+        const res=await fetch('/cart/add',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`productId=${id}&quantity=1`});
+        const data=await res.json();
+        if(data.success){
+            showToast('<i class="fa fa-check me-2"></i>'+data.message);
+            document.getElementById('cartBadge').textContent=data.cartCount;
+        }else{showToast(data.message,'warning');}
+    });
+});
+// Wishlist AJAX
+document.querySelectorAll('.wishlist-btn').forEach(btn=>{
+    btn.addEventListener('click',async ()=>{
+        const id=btn.dataset.id;
+        const res=await fetch('/wishlist/toggle',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`productId=${id}`});
+        const data=await res.json();
+        if(data.success){
+            showToast(data.message);
+            btn.querySelector('i').style.color=data.added?'#f97316':'#6b7280';
+        }
+    });
+});
+</script>
+</body>
+</html>

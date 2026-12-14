@@ -1,0 +1,5 @@
+target/
+database/*.mv.db
+database/*.lock.db
+database/*.trace.db
+database/*.temp.db

@@ -1,0 +1,708 @@
+=== PAGE 1 ===
+  [161.9,65.7] (Cambria, 11.0pt): RAMCO INSTITUTE OF TECHNOLOGY
+  [219.6,89.3] (Cambria, 11.0pt): (AN AUTONOMOUS INSTITUTION)
+  [236.1,107.6] (Cambria, 11.0pt): RAJAPALAYAM – 626117
+  [147.5,138.0] (Cambria, 11.0pt): Department of Artificial Intelligence and Data Science
+  [371.5,307.7] (Cambria, 11.0pt): 
+  [231.6,340.9] (Cambria, 11.0pt): MINI PROJECT REPORT
+  [180.3,369.6] (Cambria, 11.0pt): HOTEL RESERVATION SYSTEM
+  [263.5,416.3] (Cambria, 11.0pt): SUBMITTED BY
+  [184.7,439.7] (Cambria, 11.0pt): MUHESH PANDI M   (Reg No: 953625243065)
+  [184.5,460.3] (Cambria, 11.0pt): YUGESH KANNA M   (Reg No: 953625243126)
+  [218.1,502.0] (Cambria, 11.0pt): SUBJECT: JAVA PROGRAMMING
+  [237.8,524.9] (Cambria, 11.0pt): COURSE CODE: CS25C09
+  [54.0,550.9] (Cambria, 11.0pt): 
+  [198.1,550.9] (Cambria, 11.0pt): 
+  IMAGE BLOCK bbox=[223.9, 170.5, 371.5, 318.1]
+=== PAGE 2 ===
+  [54.0,56.8] (Cambria, 11.0pt): 1. ACKNOWLEDGEMENT
+  [54.0,78.1] (TimesNewRomanPSMT, 11.0pt): We express our sincere and heartfelt gratitude to our respected Principal, Head of the Department, and
+  [54.0,92.7] (TimesNewRomanPSMT, 11.0pt): esteemed faculty members of the Department of Artificial Intelligence and Data Science at Ramco Institute of
+  [54.0,107.3] (TimesNewRomanPSMT, 11.0pt): Technology, Rajapalayam, for providing the state-of-the-art laboratory facilities, continuous encouragement,
+  [54.0,121.2] (Cambria, 11.0pt): and valuable guidance to successfully complete this Java Programming Mini Project.
+  [54.0,140.3] (TimesNewRomanPSMT, 11.0pt): We also extend our sincere thanks to our laboratory instructors and peers who offered constructive feedback,
+  [54.0,154.9] (TimesNewRomanPSMT, 11.0pt): technical suggestions, and support during the design, coding, testing, and documentation phases of this
+  [54.0,168.8] (Cambria, 11.0pt): software system.
+  [54.0,200.2] (Cambria, 11.0pt): 2. ABSTRACT
+  [54.0,221.7] (TimesNewRomanPSMT, 11.0pt): The Hotel Reservation System is a comprehensive, production-grade, 100% Pure Java SE web application
+  [54.0,236.2] (TimesNewRomanPSMT, 11.0pt): engineered to streamline hotel reservations, guest authentication, automated tax invoicing, UPI-based
+  [54.0,250.7] (TimesNewRomanPSMT, 11.0pt): payments, and administrative oversight without relying on third-party backend frameworks or external
+  [54.0,264.6] (Cambria, 11.0pt): runtime dependencies.
+  [54.0,283.9] (TimesNewRomanPSMT, 11.0pt): Built strictly upon the Java Standard Edition platform (JDK 21+), the backend leverages the high-
+  [54.0,298.4] (TimesNewRomanPSMT, 11.0pt): performance, multi-threaded com.sun.net.httpserver.HttpServer component to serve RESTful endpoints and
+  [54.0,312.9] (TimesNewRomanPSMT, 11.0pt): static client assets concurrently. The architecture rigorously incorporates core Object-Oriented Programming
+  [54.0,327.5] (TimesNewRomanPSMT, 11.0pt): (OOP) paradigms—including encapsulation, inheritance, interface abstraction, and polymorphism—coupled
+  [54.0,342.1] (TimesNewRomanPSMT, 11.0pt): with the Model-View-Controller (MVC) and Data Access Object (DAO) design patterns. A custom zero-
+  [54.0,356.6] (TimesNewRomanPSMT, 11.0pt): dependency JSON serialization engine (JsonUtils) manages file-based state persistence, ensuring persistent
+  [54.0,370.4] (Cambria, 11.0pt): room inventory, duplicate-free booking transactions, and user credentials.
+  [54.0,389.7] (TimesNewRomanPSMT, 11.0pt): The frontend presents a modern glassmorphic interface featuring a 7-8 second 3D golden entrance animation,
+  [54.0,404.2] (TimesNewRomanPSMT, 11.0pt): interactive 15-room catalog with dynamic pricing (including a ₹0 Free Trial Suite for testing), automated 18%
+  [54.0,418.8] (TimesNewRomanPSMT, 11.0pt): GST tax calculation with UPI QR payment workflows, and an administrative control portal. The project
+  [54.0,433.4] (TimesNewRomanPSMT, 11.0pt): successfully demonstrates the synergy between robust core Java architecture and modern responsive web
+  [54.0,447.3] (Cambria, 11.0pt): interfaces.
+  [54.0,478.7] (Cambria, 11.0pt): 3. INDEX / TABLE OF CONTENTS
+  [124.3,502.3] (Cambria, 11.0pt): S. No
+  [221.4,502.3] (Cambria, 11.0pt): Contents / Chapter Title
+  [443.1,502.3] (Cambria, 11.0pt): Page No
+  [132.7,531.5] (Cambria, 11.0pt): 1
+  [221.4,531.5] (Cambria, 11.0pt): Acknowledgement
+  [457.9,531.5] (Cambria, 11.0pt): 2
+  [132.7,558.9] (Cambria, 11.0pt): 2
+  [221.4,558.9] (Cambria, 11.0pt): Abstract
+  [457.9,558.9] (Cambria, 11.0pt): 2
+  [132.7,586.1] (Cambria, 11.0pt): 3
+  [221.4,586.1] (Cambria, 11.0pt): Index / Table of Contents
+  [457.9,586.1] (Cambria, 11.0pt): 2
+  [132.7,613.5] (Cambria, 11.0pt): 4
+  [221.4,615.5] (TimesNewRomanPSMT, 9.5pt): Introduction (Background, Objectives,
+  [221.4,626.1] (Cambria, 11.0pt): Scope, Problem Statement)
+  [457.9,613.5] (Cambria, 11.0pt): 3
+  [132.7,653.3] (Cambria, 11.0pt): 5
+  [221.4,655.4] (TimesNewRomanPSMT, 9.5pt): Technologies Used (Core Java SE,
+  [221.4,665.9] (Cambria, 11.0pt): HttpServer, OOP, MVC, JSON IO)
+  [457.9,653.3] (Cambria, 11.0pt): 3
+  [132.7,693.3] (Cambria, 11.0pt): 6
+  [221.4,695.4] (TimesNewRomanPSMT, 9.5pt): System Requirements (Hardware &
+  [221.4,705.8] (Cambria, 11.0pt): Software Specifications)
+  [457.9,693.3] (Cambria, 11.0pt): 4
+  [132.7,733.2] (Cambria, 11.0pt): 7
+  [221.4,735.2] (TimesNewRomanPSMT, 9.5pt): System Architecture & Design (MVC,
+  [221.4,745.8] (Cambria, 11.0pt): Flowchart, Algorithmic Workflow)
+  [457.9,733.2] (Cambria, 11.0pt): 5
+=== PAGE 3 ===
+  [132.7,55.2] (Cambria, 11.0pt): 8
+  [221.4,57.2] (TimesNewRomanPSMT, 9.5pt): Sample Source Code (Pure Java SE
+  [221.4,67.8] (Cambria, 11.0pt): Architecture)
+  [457.9,55.2] (Cambria, 11.0pt): 6
+  [132.7,95.0] (Cambria, 11.0pt): 9
+  [221.4,95.0] (Cambria, 11.0pt): System Execution & Build Procedures
+  [455.6,95.0] (Cambria, 11.0pt): 10
+  [130.5,122.4] (Cambria, 11.0pt): 10
+  [221.4,124.4] (TimesNewRomanPSMT, 9.5pt): Output Snapshots (Live Website
+  [221.4,135.0] (Cambria, 11.0pt): Graphical Interface Views)
+  [455.6,122.4] (Cambria, 11.0pt): 11
+  [130.5,162.2] (Cambria, 11.0pt): 11
+  [221.4,164.3] (TimesNewRomanPSMT, 9.5pt): Output Analysis & Performance
+  [221.4,174.8] (Cambria, 11.0pt): Evaluation
+  [455.6,162.2] (Cambria, 11.0pt): 14
+  [130.5,202.1] (Cambria, 11.0pt): 12
+  [221.4,204.1] (TimesNewRomanPSMT, 9.5pt): Advantages, Applications &
+  [221.4,214.7] (Cambria, 11.0pt): Limitations
+  [455.6,202.1] (Cambria, 11.0pt): 15
+  [130.5,242.0] (Cambria, 11.0pt): 13
+  [221.4,244.1] (TimesNewRomanPSMT, 9.5pt): Further Development & Future
+  [221.4,254.5] (Cambria, 11.0pt): Enhancements
+  [455.6,242.0] (Cambria, 11.0pt): 15
+  [130.5,281.9] (Cambria, 11.0pt): 14
+  [221.4,281.9] (Cambria, 11.0pt): Conclusion
+  [455.6,281.9] (Cambria, 11.0pt): 16
+  [54.0,325.6] (Cambria, 11.0pt): 4. INTRODUCTION
+  [54.0,347.0] (TimesNewRomanPSMT, 11.0pt): The hospitality and resort industry has experienced rapid digital transformation in recent years. Modern
+  [54.0,361.5] (TimesNewRomanPSMT, 11.0pt): hospitality establishments require intuitive, high-speed, and fault-tolerant reservation systems capable of
+  [54.0,376.0] (TimesNewRomanPSMT, 11.0pt): handling customer bookings, inventory tracking, financial invoicing, and administrative management in real-
+  [54.0,390.6] (TimesNewRomanPSMT, 11.0pt): time. Traditional manual record-keeping methods or cumbersome desktop solutions often lead to double-
+  [54.0,404.5] (Cambria, 11.0pt): booking anomalies, billing errors, delayed customer check-ins, and compromised data security.
+  [54.0,430.1] (Cambria, 11.0pt): 4.1 Problem Statement
+  [54.0,449.6] (TimesNewRomanPSMT, 11.0pt): Many existing hotel management software solutions are either overly complex enterprise applications with
+  [54.0,464.1] (TimesNewRomanPSMT, 11.0pt): heavy third-party framework overhead (such as heavy Spring or Python/Django environments that consume
+  [54.0,478.6] (TimesNewRomanPSMT, 11.0pt): massive memory) or simplistic command-line scripts lacking real-time web interactivity and financial
+  [54.0,492.5] (Cambria, 11.0pt): transparency. Furthermore, entry-level hotel systems frequently suffer from:
+  [54.0,511.2] (ArialMT, 11.0pt): •
+  [72.0,512.5] (TimesNewRomanPSMT, 11.0pt): Duplicate Booking Records:  Concurrent reservation attempts and non-synchronized state causes
+  [72.0,526.5] (Cambria, 11.0pt): duplicate entries across customer and administrative portals.
+  [54.0,541.1] (ArialMT, 11.0pt): •
+  [72.0,542.4] (TimesNewRomanPSMT, 11.0pt): Inflexible Payment Workflows:  Lack of integrated modern payment methods such as UPI QR
+  [72.0,556.4] (Cambria, 11.0pt): generation alongside standard credit/debit card settlement.
+  [54.0,571.0] (ArialMT, 11.0pt): •
+  [72.0,572.3] (TimesNewRomanPSMT, 11.0pt): Opaque Invoicing:  Inadequate itemized bill generation displaying room rates, check-in dates, customer
+  [72.0,586.3] (Cambria, 11.0pt): credentials, and statutory GST taxation.
+  [54.0,600.9] (ArialMT, 11.0pt): •
+  [72.0,602.1] (TimesNewRomanPSMT, 11.0pt): High Deployment Complexity:  Requirement of heavy external databases, application servers, and
+  [72.0,616.1] (Cambria, 11.0pt): complex dependencies that hinder simple academic deployment.
+  [54.0,641.8] (Cambria, 11.0pt): 4.2 Objectives of the Project
+  [54.0,661.2] (TimesNewRomanPSMT, 11.0pt): The primary objective of this project is to architect a lightweight, zero-dependency, full-stack Java Mini
+  [54.0,675.1] (Cambria, 11.0pt): Project that resolves these challenges through clean software engineering principles:
+  [54.0,693.7] (ArialMT, 11.0pt): •
+  [72.0,694.9] (TimesNewRomanPSMT, 11.0pt): 100% Pure Java SE Backend:  Implement a standalone multi-threaded HTTP server using pure Java
+  [72.0,708.9] (Cambria, 11.0pt): standard library components without external frameworks.
+  [54.0,723.5] (ArialMT, 11.0pt): •
+  [72.0,724.8] (TimesNewRomanPSMT, 11.0pt): Zero-Dependency JSON Persistence:  Design a custom JSON parser and serializer to manage persistent
+  [72.0,738.8] (Cambria, 11.0pt): file storage for rooms, bookings, and user accounts.
+  [54.0,753.4] (ArialMT, 11.0pt): •
+  [72.0,754.7] (TimesNewRomanPSMT, 11.0pt): Comprehensive Reservation Engine:  Provide real-time booking for 15 luxury suites, including a special
+  [72.0,768.7] (Cambria, 11.0pt): ₹0 Free Trial Room for seamless testing and demonstration.
+=== PAGE 4 ===
+  [54.0,53.9] (ArialMT, 11.0pt): •
+  [72.0,55.2] (TimesNewRomanPSMT, 11.0pt): Automated GST Tax Invoicing & UPI Payments:  Generate itemized digital bills with customer details,
+  [72.0,69.2] (Cambria, 11.0pt): room metadata, 18% GST calculation, and dynamic UPI QR code settlement.
+  [54.0,83.8] (ArialMT, 11.0pt): •
+  [72.0,85.1] (TimesNewRomanPSMT, 11.0pt): Administrative Command Center:  Deliver a secure management portal (authenticated via SARKAR /
+  [72.0,99.1] (Cambria, 11.0pt): sarkar07) for live inventory tracking, booking cancellation, and analytics.
+  [54.0,113.7] (ArialMT, 11.0pt): •
+  [72.0,115.0] (TimesNewRomanPSMT, 11.0pt): Cinematic & Interactive Experience:  Provide a 7–8 second 3D entrance animation, glassmorphic UI,
+  [72.0,129.0] (Cambria, 11.0pt): and full-screen flower shower celebration effects on authentication and checkout.
+  [54.0,160.5] (Cambria, 11.0pt): 5. TECHNOLOGIES USED
+  [54.0,181.8] (TimesNewRomanPSMT, 11.0pt): The system is constructed with a modern decoupled client-server architecture utilizing the following core
+  [54.0,195.7] (Cambria, 11.0pt): technologies:
+  [54.0,221.4] (Cambria, 11.0pt): 5.1 Backend Tier (Java SE Platform)
+  [54.0,240.2] (ArialMT, 11.0pt): •
+  [72.0,241.5] (TimesNewRomanPSMT, 11.0pt): Java Development Kit (JDK 21 / 26):  Core programming language runtime providing object-oriented
+  [72.0,255.5] (Cambria, 11.0pt): semantics, robust type safety, multi-threading, and IO streams.
+  [54.0,270.1] (ArialMT, 11.0pt): •
+  [72.0,271.4] (TimesNewRomanPSMT, 11.0pt): com.sun.net.httpserver.HttpServer:  Native lightweight HTTP server embedded directly within the Java
+  [72.0,285.4] (Cambria, 11.0pt): runtime, supporting multi-threaded asynchronous request routing.
+  [54.0,300.0] (ArialMT, 11.0pt): •
+  [72.0,301.3] (TimesNewRomanPSMT, 11.0pt): Java Concurrent Executor Service:  Thread pool management enabling simultaneous client connections
+  [72.0,315.2] (Cambria, 11.0pt): and non-blocking API transaction processing.
+  [54.0,329.9] (ArialMT, 11.0pt): •
+  [72.0,331.1] (TimesNewRomanPSMT, 11.0pt): Custom JsonUtils Engine:  Native recursive descent JSON tokenizer and serializer for data interchange
+  [72.0,345.1] (Cambria, 11.0pt): without external Jackson or Gson JARs.
+  [54.0,359.8] (ArialMT, 11.0pt): •
+  [72.0,361.0] (TimesNewRomanPSMT, 11.0pt): Java File IO & NIO Streams:  Reliable file read/write operations ensuring atomic state persistence across
+  [72.0,375.0] (Cambria, 11.0pt): server reboots.
+  [54.0,400.7] (Cambria, 11.0pt): 5.2 Object-Oriented Programming (OOP) Concepts Applied
+  [54.0,419.5] (ArialMT, 11.0pt): •
+  [72.0,420.8] (TimesNewRomanPSMT, 11.0pt): Encapsulation:  Domain models (Room, Booking, User) encapsulate private fields with public getters,
+  [72.0,434.8] (Cambria, 11.0pt): setters, and business validation methods.
+  [54.0,449.4] (ArialMT, 11.0pt): •
+  [72.0,450.7] (TimesNewRomanPSMT, 11.0pt): Inheritance & Polymorphism:  Custom HTTP handler implementations implement the HttpServer
+  [72.0,464.7] (Cambria, 11.0pt): HttpHandler interface, overriding the handle() method polymorphically.
+  [54.0,479.3] (ArialMT, 11.0pt): •
+  [72.0,480.6] (TimesNewRomanPSMT, 11.0pt): Abstraction:  Data Access Object (DAO) layers abstract the underlying JSON file storage mechanisms
+  [72.0,494.5] (Cambria, 11.0pt): from higher-level service business logic.
+  [54.0,509.2] (ArialMT, 11.0pt): •
+  [72.0,510.4] (TimesNewRomanPSMT, 11.0pt): Singleton Pattern:  DatabaseManager implements the thread-safe Singleton design pattern to synchronize
+  [72.0,524.4] (Cambria, 11.0pt): access to shared JSON repository files.
+  [54.0,550.1] (Cambria, 11.0pt): 5.3 Frontend & Presentation Tier
+  [54.0,569.0] (ArialMT, 11.0pt): •
+  [72.0,570.2] (TimesNewRomanPSMT, 11.0pt): HTML5 & Semantic Web Standards:  Structured responsive markup with accessibility attributes and
+  [72.0,584.1] (Cambria, 11.0pt): interactive modal overlays.
+  [54.0,598.8] (ArialMT, 11.0pt): •
+  [72.0,600.1] (TimesNewRomanPSMT, 11.0pt): Modern CSS3 & Obsidian Glassmorphism:  Custom typography (Outfit, Playfair Display), backdrop-
+  [72.0,614.0] (Cambria, 11.0pt): filter blur, royal gold gradient highlights, and particle keyframe animations.
+  [54.0,628.7] (ArialMT, 11.0pt): •
+  [72.0,630.0] (TimesNewRomanPSMT, 11.0pt): HTML5 Canvas API:  High-performance particle engine generating 130+ floating golden dust particles
+  [72.0,643.9] (Cambria, 11.0pt): for the 3D cinematic entrance.
+  [54.0,658.6] (ArialMT, 11.0pt): •
+  [72.0,659.9] (TimesNewRomanPSMT, 11.0pt): Vanilla JavaScript (ES6+):  Asynchronous fetch() API calls to Java REST endpoints, DOM
+  [72.0,673.7] (Cambria, 11.0pt): manipulation, UPI QR generation, and offline fallback synchronization.
+  [54.0,688.5] (ArialMT, 11.0pt): •
+  [72.0,689.7] (TimesNewRomanPSMT, 11.0pt): Bootstrap 5 Grid System & FontAwesome 6:  Responsive flexbox grid layout and scalable vector
+  [72.0,703.6] (Cambria, 11.0pt): iconography.
+  [54.0,735.3] (Cambria, 11.0pt): 6. SYSTEM REQUIREMENTS
+  [54.0,756.5] (TimesNewRomanPSMT, 11.0pt): The software has been engineered to maintain an extremely lightweight footprint, ensuring high portability
+  [54.0,770.5] (Cambria, 11.0pt): across diverse operating environments.
+=== PAGE 5 ===
+  [54.0,54.9] (Cambria, 11.0pt): 6.1 Hardware Requirements
+  [112.0,75.6] (Cambria, 11.0pt): Component
+  [251.4,75.6] (Cambria, 11.0pt): Minimum Requirement
+  [404.2,75.6] (Cambria, 11.0pt): Recommended Specification
+  [58.5,103.8] (Cambria, 11.0pt): Processor
+  [221.0,103.8] (Cambria, 11.0pt): Dual-Core x86_64 / ARM (1.8 GHz)
+  [383.5,106.1] (TimesNewRomanPSMT, 9.0pt): Intel Core i5 / AMD Ryzen 5 / Apple
+  [383.5,115.7] (Cambria, 11.0pt): Silicon (2.4 GHz+)
+  [58.5,142.3] (Cambria, 11.0pt): System RAM
+  [221.0,142.3] (Cambria, 11.0pt): 2 GB RAM
+  [383.5,142.3] (Cambria, 11.0pt): 4 GB to 8 GB RAM
+  [58.5,168.9] (Cambria, 11.0pt): Storage Space
+  [221.0,168.9] (Cambria, 11.0pt): 150 MB free disk space
+  [383.5,168.9] (Cambria, 11.0pt): 500 MB SSD storage
+  [58.5,195.6] (Cambria, 11.0pt): Display Resolution
+  [221.0,195.6] (Cambria, 11.0pt): 1024 x 768 pixels
+  [383.5,195.6] (Cambria, 11.0pt): 1920 x 1080 (Full HD 1080p) or higher
+  [58.5,222.2] (Cambria, 11.0pt): Network
+  [221.0,222.2] (Cambria, 11.0pt): Loopback network interface (localhost)
+  [383.5,224.6] (TimesNewRomanPSMT, 9.0pt): Standard Ethernet / Wi-Fi adapter for
+  [383.5,234.1] (Cambria, 11.0pt): LAN hosting
+  [54.0,271.8] (Cambria, 11.0pt): 6.2 Software Requirements
+  [105.5,292.4] (Cambria, 11.0pt): Software Layer
+  [259.0,292.4] (Cambria, 11.0pt): Requirement / Tool
+  [412.9,292.4] (Cambria, 11.0pt): Purpose & Functionality
+  [58.5,320.5] (Cambria, 11.0pt): Operating System
+  [221.0,322.9] (TimesNewRomanPSMT, 9.0pt): Windows 10/11, Linux (Ubuntu/Debian),
+  [221.0,332.4] (Cambria, 11.0pt): macOS
+  [383.5,322.9] (TimesNewRomanPSMT, 9.0pt): Host platform for Java runtime
+  [383.5,332.4] (Cambria, 11.0pt): environment
+  [58.5,359.0] (Cambria, 11.0pt): Java Development Kit
+  [221.0,359.0] (Cambria, 11.0pt): Oracle JDK / OpenJDK 21 or 26
+  [383.5,361.4] (TimesNewRomanPSMT, 9.0pt): Compiles source code via javac and
+  [383.5,370.9] (Cambria, 11.0pt): executes bytecode
+  [58.5,397.6] (Cambria, 11.0pt): Web Browser
+  [221.0,399.9] (TimesNewRomanPSMT, 9.0pt): Google Chrome, Microsoft Edge, Mozilla
+  [221.0,409.6] (Cambria, 11.0pt): Firefox
+  [383.5,399.9] (TimesNewRomanPSMT, 9.0pt): Renders responsive client UI, Canvas, and
+  [383.5,409.6] (Cambria, 11.0pt): CSS animations
+  [58.5,436.2] (Cambria, 11.0pt): Development Environment
+  [221.0,438.6] (TimesNewRomanPSMT, 9.0pt): VS Code, IntelliJ IDEA, Eclipse, or
+  [221.0,448.1] (Cambria, 11.0pt): Notepad++
+  [383.5,438.6] (TimesNewRomanPSMT, 9.0pt): Source code authoring and batch script
+  [383.5,448.1] (Cambria, 11.0pt): compilation
+  [58.5,474.7] (Cambria, 11.0pt): Build & Automation
+  [221.0,477.1] (TimesNewRomanPSMT, 9.0pt): Windows CMD / PowerShell / Shell
+  [221.0,486.6] (Cambria, 11.0pt): Script
+  [383.5,477.1] (TimesNewRomanPSMT, 9.0pt): One-click compilation and execution
+  [383.5,486.6] (Cambria, 11.0pt): scripts (START_KINGPIN_HOTEL.bat)
+  [54.0,530.1] (Cambria, 11.0pt): 7. SYSTEM ARCHITECTURE & DESIGN
+  [54.0,551.4] (TimesNewRomanPSMT, 11.0pt): The Hotel Reservation System is structured around the Model-View-Controller (MVC) architectural pattern,
+  [54.0,566.0] (TimesNewRomanPSMT, 11.0pt): separating domain data models, business rule computation, data access mechanisms, and presentation logic
+  [54.0,579.9] (Cambria, 11.0pt): into clean decoupled modules.
+  [54.0,605.5] (Cambria, 11.0pt): 7.1 Multi-Tier Architecture Overview
+  [54.0,624.9] (TimesNewRomanPSMT, 11.0pt): 1. Presentation Tier (View): Modern browser interface executing HTML5, CSS3 glassmorphism, Canvas 3D
+  [54.0,638.8] (Cambria, 11.0pt): particle animations, and asynchronous JavaScript (fetch API) for real-time interactivity.
+  [54.0,658.1] (TimesNewRomanPSMT, 11.0pt): 2. Controller & REST Tier (HttpHandlers): HttpHandler implementations (AuthHandler, RoomHandler,
+  [54.0,672.6] (TimesNewRomanPSMT, 11.0pt): BookingHandler, AdminHandler, StaticFileHandler) intercept incoming HTTP requests, parse JSON
+  [54.0,686.5] (Cambria, 11.0pt): payloads, and delegate tasks to services.
+  [54.0,705.7] (TimesNewRomanPSMT, 11.0pt): 3. Service Logic Tier (Services): AuthService, RoomService, and BookingService enforce business
+  [54.0,719.6] (Cambria, 11.0pt): constraints such as duplicate detection, room availability, dynamic pricing, and 18% GST tax calculation.
+  [54.0,738.7] (TimesNewRomanPSMT, 11.0pt): 4. Data Access Layer (DAOs): UserDAO, RoomDAO, and BookingDAO isolate persistent storage operations
+  [54.0,752.7] (Cambria, 11.0pt): from business logic.
+=== PAGE 6 ===
+  [54.0,54.5] (TimesNewRomanPSMT, 11.0pt): 5. Persistence Tier (JSON Repository): File-based JSON repositories (data/users.json, data/rooms.json,
+  [54.0,68.4] (Cambria, 11.0pt): data/bookings.json) managed atomically via DatabaseManager.
+  [54.0,94.1] (Cambria, 11.0pt): 7.2 Algorithmic Booking & Invoicing Workflow
+  [54.0,113.4] (TimesNewRomanPSMT, 11.0pt): Step 1: User navigates to the 15-room catalog and selects a room (e.g., Room 101, Presidential Suite, or Free
+  [54.0,127.3] (Cambria, 11.0pt): Trial Room 000).
+  [54.0,146.5] (TimesNewRomanPSMT, 11.0pt): Step 2: Client opens the interactive reservation modal; user inputs guest name, phone, email, check-in date,
+  [54.0,160.4] (Cambria, 11.0pt): and duration.
+  [54.0,179.0] (Cambria, 11.0pt): Step 3: Frontend dynamically calculates Subtotal = (Rate × Nights). If Room 000 (Free Trial), Price = ₹0.
+  [54.0,197.5] (Cambria, 11.0pt): Step 4: Computes 18% GST (CGST 9% + SGST 9%) and Total Payable Amount = Subtotal + GST.
+  [54.0,216.1] (Cambria, 11.0pt): Step 5: User chooses payment method (UPI QR, Credit/Debit Card, or Free Trial Instant Activation).
+  [54.0,234.6] (Cambria, 11.0pt): Step 6: JavaScript submits a POST request with JSON payload to /api/bookings/create.
+  [54.0,253.9] (TimesNewRomanPSMT, 11.0pt): Step 7: Java BookingHandler validates fields; BookingService checks room availability, assigns a unique
+  [54.0,267.7] (Cambria, 11.0pt): Transaction ID (KP-XXXXX), and appends the booking to BookingDAO.
+  [54.0,286.3] (Cambria, 11.0pt): Step 8: DatabaseManager atomically serializes the updated list to data/bookings.json.
+  [54.0,304.8] (Cambria, 11.0pt): Step 9: Java backend returns HTTP 201 Created with complete booking details.
+  [54.0,323.4] (Cambria, 11.0pt): Step 10: Client displays the printable Tax Invoice modal and triggers a celebratory full-screen flower shower.
+  [54.0,354.8] (Cambria, 11.0pt): 8. SAMPLE SOURCE CODE (PURE JAVA SE)
+  [54.0,376.3] (TimesNewRomanPSMT, 11.0pt): Below are essential excerpts from key classes demonstrating the clean, zero-dependency, multi-threaded Java
+  [54.0,390.1] (Cambria, 11.0pt): architecture without any enclosing boxes:
+  [54.0,416.9] (Cambria, 11.0pt): Listing: KingpinHotelServer.java - Multi-Threaded HTTP Server Bootstrap
+  [68.4,435.3] (Cambria, 11.0pt): // File: src/com/kingpin/hotel/KingpinHotelServer.java
+  [68.4,448.2] (Cambria, 11.0pt): package com.kingpin.hotel;
+  [68.4,461.3] (Cambria, 11.0pt): 
+  [68.4,474.3] (Cambria, 11.0pt): import com.kingpin.hotel.dao.DatabaseManager;
+  [68.4,487.2] (Cambria, 11.0pt): import com.kingpin.hotel.handler.*;
+  [68.4,500.3] (Cambria, 11.0pt): import com.sun.net.httpserver.HttpServer;
+  [68.4,513.3] (Cambria, 11.0pt): import java.net.InetSocketAddress;
+  [68.4,526.2] (Cambria, 11.0pt): import java.util.concurrent.Executors;
+  [68.4,539.3] (Cambria, 11.0pt): 
+  [68.4,552.3] (Cambria, 11.0pt): public class KingpinHotelServer {
+  [68.4,565.3] (Cambria, 11.0pt): private static final int DEFAULT_PORT = 8000;
+  [68.4,578.3] (Cambria, 11.0pt): 
+  [68.4,591.3] (Cambria, 11.0pt): public static void main(String[] args) {
+  [68.4,604.3] (Cambria, 11.0pt): int port = DEFAULT_PORT;
+  [68.4,617.3] (Cambria, 11.0pt): if (args.length > 0) {
+  [68.4,630.3] (Cambria, 11.0pt): try { port = Integer.parseInt(args[0]); } catch (NumberFormatException ignored) {}
+  [68.4,643.3] (Cambria, 11.0pt): }
+  [68.4,656.3] (Cambria, 11.0pt): try {
+  [68.4,669.3] (Cambria, 11.0pt): // Initialize Singleton Database Manager (Loads 15 Suites & JSON files)
+  [68.4,682.3] (Cambria, 11.0pt): DatabaseManager.getInstance();
+  [68.4,695.4] (Cambria, 11.0pt): 
+  [68.4,708.3] (Cambria, 11.0pt): // Create Built-in Java SE Multi-threaded HTTP Server
+  [68.4,721.3] (Cambria, 11.0pt): HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+  [68.4,734.4] (Cambria, 11.0pt): 
+  [68.4,747.3] (Cambria, 11.0pt): // Register RESTful API and Static Resource Context Handlers
+  [68.4,760.3] (Cambria, 11.0pt): server.createContext("/api/auth", new AuthHandler());
+  [68.4,773.4] (Cambria, 11.0pt): server.createContext("/api/rooms", new RoomHandler());
+=== PAGE 7 ===
+  [68.4,54.0] (Cambria, 11.0pt): server.createContext("/api/bookings", new BookingHandler());
+  [68.4,66.9] (Cambria, 11.0pt): server.createContext("/api/admin", new AdminHandler());
+  [68.4,80.0] (Cambria, 11.0pt): server.createContext("/", new StaticFileHandler("."));
+  [68.4,93.0] (Cambria, 11.0pt): 
+  [68.4,105.9] (Cambria, 11.0pt): // Configure Thread Pool for High-Throughput Concurrent Connections
+  [68.4,119.0] (Cambria, 11.0pt): server.setExecutor(Executors.newFixedThreadPool(16));
+  [68.4,132.0] (Cambria, 11.0pt): server.start();
+  [68.4,144.9] (Cambria, 11.0pt): 
+  [68.4,159.6] (TimesNewRomanPSMT, 10.0pt): System.out.println("================================================================
+  [68.4,171.0] (Cambria, 11.0pt): ==");
+  [68.4,183.9] (Cambria, 11.0pt): System.out.println("        KINGPIN LUXURY RESORT & SUITES - JAVA SERVER        ");
+  [68.4,198.6] (TimesNewRomanPSMT, 10.0pt): System.out.println("================================================================
+  [68.4,210.0] (Cambria, 11.0pt): ==");
+  [68.4,223.0] (Cambria, 11.0pt): System.out.println(" [OK] Pure Java SE Architecture (Zero Python Dependencies)");
+  [68.4,236.0] (Cambria, 11.0pt): System.out.println(" [OK] Java Runtime: " + System.getProperty("java.version"));
+  [68.4,249.0] (Cambria, 11.0pt): System.out.println(" [OK] Server URL:   http://localhost:" + port + "/");
+  [68.4,262.0] (Cambria, 11.0pt): System.out.println(" [OK] Admin Portal: Username: SARKAR | Password: sarkar07");
+  [68.4,275.0] (Cambria, 11.0pt): System.out.println(" [OK] Rooms Loaded: 15 Suites (Including Free Trial Room 000 @ Rs 0)");
+  [68.4,289.6] (TimesNewRomanPSMT, 10.0pt): System.out.println("================================================================
+  [68.4,301.0] (Cambria, 11.0pt): ==");
+  [68.4,314.0] (Cambria, 11.0pt): } catch (Exception e) {
+  [68.4,327.0] (Cambria, 11.0pt): System.err.println("[ERROR] Failed to start Kingpin Hotel Server: " + e.getMessage());
+  [68.4,340.0] (Cambria, 11.0pt): e.printStackTrace();
+  [68.4,353.0] (Cambria, 11.0pt): }
+  [68.4,366.0] (Cambria, 11.0pt): }
+  [68.4,379.0] (Cambria, 11.0pt): }
+  [54.0,392.2] (Cambria, 11.0pt): 
+  [54.0,418.8] (Cambria, 11.0pt): Listing: Booking.java - Domain Entity Model with Map Conversion
+  [68.4,437.3] (Cambria, 11.0pt): // File: src/com/kingpin/hotel/model/Booking.java
+  [68.4,450.3] (Cambria, 11.0pt): package com.kingpin.hotel.model;
+  [68.4,463.3] (Cambria, 11.0pt): 
+  [68.4,476.3] (Cambria, 11.0pt): import java.util.HashMap;
+  [68.4,489.3] (Cambria, 11.0pt): import java.util.Map;
+  [68.4,502.3] (Cambria, 11.0pt): 
+  [68.4,515.3] (Cambria, 11.0pt): public class Booking {
+  [68.4,528.3] (Cambria, 11.0pt): private String id;
+  [68.4,541.4] (Cambria, 11.0pt): private String customerName;
+  [68.4,554.3] (Cambria, 11.0pt): private String customerEmail;
+  [68.4,567.3] (Cambria, 11.0pt): private String customerPhone;
+  [68.4,580.4] (Cambria, 11.0pt): private int roomId;
+  [68.4,593.3] (Cambria, 11.0pt): private String roomTitle;
+  [68.4,606.3] (Cambria, 11.0pt): private String checkIn;
+  [68.4,619.4] (Cambria, 11.0pt): private String checkOut;
+  [68.4,632.3] (Cambria, 11.0pt): private int guests;
+  [68.4,645.3] (Cambria, 11.0pt): private double basePrice;
+  [68.4,658.4] (Cambria, 11.0pt): private double taxAmount;
+  [68.4,671.3] (Cambria, 11.0pt): private double totalPrice;
+  [68.4,684.3] (Cambria, 11.0pt): private String paymentMethod;
+  [68.4,697.4] (Cambria, 11.0pt): private String paymentStatus;
+  [68.4,710.4] (Cambria, 11.0pt): private String bookingDate;
+  [68.4,723.3] (Cambria, 11.0pt): 
+  [68.4,736.4] (Cambria, 11.0pt): public Booking() {}
+  [68.4,749.4] (Cambria, 11.0pt): 
+  [68.4,762.3] (Cambria, 11.0pt): public Booking(String id, String name, String email, String phone, int roomId,
+=== PAGE 8 ===
+  [68.4,54.0] (Cambria, 11.0pt): String roomTitle, String inDate, String outDate, int guests,
+  [68.4,66.9] (Cambria, 11.0pt): double base, double tax, double total, String method, String status, String date) {
+  [68.4,80.0] (Cambria, 11.0pt): this.id = id;
+  [68.4,93.0] (Cambria, 11.0pt): this.customerName = name;
+  [68.4,105.9] (Cambria, 11.0pt): this.customerEmail = email;
+  [68.4,119.0] (Cambria, 11.0pt): this.customerPhone = phone;
+  [68.4,132.0] (Cambria, 11.0pt): this.roomId = roomId;
+  [68.4,144.9] (Cambria, 11.0pt): this.roomTitle = roomTitle;
+  [68.4,158.0] (Cambria, 11.0pt): this.checkIn = inDate;
+  [68.4,171.0] (Cambria, 11.0pt): this.checkOut = outDate;
+  [68.4,183.9] (Cambria, 11.0pt): this.guests = guests;
+  [68.4,197.0] (Cambria, 11.0pt): this.basePrice = base;
+  [68.4,210.0] (Cambria, 11.0pt): this.taxAmount = tax;
+  [68.4,223.0] (Cambria, 11.0pt): this.totalPrice = total;
+  [68.4,236.0] (Cambria, 11.0pt): this.paymentMethod = method;
+  [68.4,249.0] (Cambria, 11.0pt): this.paymentStatus = status;
+  [68.4,262.0] (Cambria, 11.0pt): this.bookingDate = date;
+  [68.4,275.0] (Cambria, 11.0pt): }
+  [68.4,288.0] (Cambria, 11.0pt): 
+  [68.4,301.0] (Cambria, 11.0pt): public String getId() { return id; }
+  [68.4,314.0] (Cambria, 11.0pt): public void setId(String id) { this.id = id; }
+  [68.4,327.0] (Cambria, 11.0pt): public String getCustomerName() { return customerName; }
+  [68.4,340.0] (Cambria, 11.0pt): public double getTotalPrice() { return totalPrice; }
+  [68.4,353.0] (Cambria, 11.0pt): public String getPaymentMethod() { return paymentMethod; }
+  [68.4,366.0] (Cambria, 11.0pt): public int getRoomId() { return roomId; }
+  [68.4,379.0] (Cambria, 11.0pt): 
+  [68.4,392.1] (Cambria, 11.0pt): public Map<String, Object> toMap() {
+  [68.4,405.0] (Cambria, 11.0pt): Map<String, Object> m = new HashMap<>();
+  [68.4,418.0] (Cambria, 11.0pt): m.put("id", id);
+  [68.4,431.1] (Cambria, 11.0pt): m.put("customerName", customerName);
+  [68.4,444.0] (Cambria, 11.0pt): m.put("customerEmail", customerEmail);
+  [68.4,457.0] (Cambria, 11.0pt): m.put("customerPhone", customerPhone);
+  [68.4,470.1] (Cambria, 11.0pt): m.put("roomId", roomId);
+  [68.4,483.0] (Cambria, 11.0pt): m.put("roomTitle", roomTitle);
+  [68.4,496.0] (Cambria, 11.0pt): m.put("checkIn", checkIn);
+  [68.4,509.1] (Cambria, 11.0pt): m.put("checkOut", checkOut);
+  [68.4,522.0] (Cambria, 11.0pt): m.put("guests", guests);
+  [68.4,535.0] (Cambria, 11.0pt): m.put("basePrice", basePrice);
+  [68.4,548.1] (Cambria, 11.0pt): m.put("taxAmount", taxAmount);
+  [68.4,561.1] (Cambria, 11.0pt): m.put("totalPrice", totalPrice);
+  [68.4,574.0] (Cambria, 11.0pt): m.put("paymentMethod", paymentMethod);
+  [68.4,587.1] (Cambria, 11.0pt): m.put("paymentStatus", paymentStatus);
+  [68.4,600.1] (Cambria, 11.0pt): m.put("bookingDate", bookingDate);
+  [68.4,613.0] (Cambria, 11.0pt): return m;
+  [68.4,626.1] (Cambria, 11.0pt): }
+  [68.4,639.1] (Cambria, 11.0pt): }
+  [54.0,652.1] (Cambria, 11.0pt): 
+  [54.0,678.9] (Cambria, 11.0pt): Listing: DatabaseManager.java - Thread-Safe Singleton Repository Coordinator
+  [68.4,697.4] (Cambria, 11.0pt): // File: src/com/kingpin/hotel/dao/DatabaseManager.java
+  [68.4,710.4] (Cambria, 11.0pt): package com.kingpin.hotel.dao;
+  [68.4,723.3] (Cambria, 11.0pt): 
+  [68.4,736.4] (Cambria, 11.0pt): import com.kingpin.hotel.model.*;
+  [68.4,749.4] (Cambria, 11.0pt): import com.kingpin.hotel.util.JsonUtils;
+  [68.4,762.3] (Cambria, 11.0pt): import java.io.*;
+=== PAGE 9 ===
+  [68.4,54.0] (Cambria, 11.0pt): import java.nio.file.*;
+  [68.4,66.9] (Cambria, 11.0pt): import java.util.*;
+  [68.4,80.0] (Cambria, 11.0pt): 
+  [68.4,93.0] (Cambria, 11.0pt): public class DatabaseManager {
+  [68.4,105.9] (Cambria, 11.0pt): private static DatabaseManager instance;
+  [68.4,119.0] (Cambria, 11.0pt): private final String DATA_DIR = "data";
+  [68.4,132.0] (Cambria, 11.0pt): private final String ROOMS_FILE = "data/rooms.json";
+  [68.4,144.9] (Cambria, 11.0pt): private final String BOOKINGS_FILE = "data/bookings.json";
+  [68.4,158.0] (Cambria, 11.0pt): private final String USERS_FILE = "data/users.json";
+  [68.4,171.0] (Cambria, 11.0pt): 
+  [68.4,183.9] (Cambria, 11.0pt): private final List<Room> rooms = new ArrayList<>();
+  [68.4,197.0] (Cambria, 11.0pt): private final List<Booking> bookings = new ArrayList<>();
+  [68.4,210.0] (Cambria, 11.0pt): private final List<User> users = new ArrayList<>();
+  [68.4,223.0] (Cambria, 11.0pt): 
+  [68.4,236.0] (Cambria, 11.0pt): private DatabaseManager() {
+  [68.4,249.0] (Cambria, 11.0pt): initDataDirectory();
+  [68.4,262.0] (Cambria, 11.0pt): loadAllData();
+  [68.4,275.0] (Cambria, 11.0pt): }
+  [68.4,288.0] (Cambria, 11.0pt): 
+  [68.4,301.0] (Cambria, 11.0pt): public static synchronized DatabaseManager getInstance() {
+  [68.4,314.0] (Cambria, 11.0pt): if (instance == null) {
+  [68.4,327.0] (Cambria, 11.0pt): instance = new DatabaseManager();
+  [68.4,340.0] (Cambria, 11.0pt): }
+  [68.4,353.0] (Cambria, 11.0pt): return instance;
+  [68.4,366.0] (Cambria, 11.0pt): }
+  [68.4,379.0] (Cambria, 11.0pt): 
+  [68.4,392.1] (Cambria, 11.0pt): private void initDataDirectory() {
+  [68.4,405.0] (Cambria, 11.0pt): try {
+  [68.4,418.0] (Cambria, 11.0pt): Files.createDirectories(Paths.get(DATA_DIR));
+  [68.4,431.1] (Cambria, 11.0pt): } catch (IOException e) {
+  [68.4,444.0] (Cambria, 11.0pt): System.err.println("[DB] Could not create data directory: " + e.getMessage());
+  [68.4,457.0] (Cambria, 11.0pt): }
+  [68.4,470.1] (Cambria, 11.0pt): }
+  [68.4,483.0] (Cambria, 11.0pt): 
+  [68.4,496.0] (Cambria, 11.0pt): public synchronized List<Room> getAllRooms() { return new ArrayList<>(rooms); }
+  [68.4,509.1] (Cambria, 11.0pt): public synchronized List<Booking> getAllBookings() { return new ArrayList<>(bookings); }
+  [68.4,522.0] (Cambria, 11.0pt): 
+  [68.4,535.0] (Cambria, 11.0pt): public synchronized boolean addBooking(Booking b) {
+  [68.4,548.1] (Cambria, 11.0pt): // Prevent duplicate transaction entries
+  [68.4,561.1] (Cambria, 11.0pt): for (Booking existing : bookings) {
+  [68.4,574.0] (Cambria, 11.0pt): if (existing.getId().equalsIgnoreCase(b.getId())) return false;
+  [68.4,587.1] (Cambria, 11.0pt): }
+  [68.4,600.1] (Cambria, 11.0pt): bookings.add(0, b);
+  [68.4,613.0] (Cambria, 11.0pt): saveBookings();
+  [68.4,626.1] (Cambria, 11.0pt): return true;
+  [68.4,639.1] (Cambria, 11.0pt): }
+  [68.4,652.0] (Cambria, 11.0pt): 
+  [68.4,665.1] (Cambria, 11.0pt): public synchronized boolean deleteBooking(String id) {
+  [68.4,678.1] (Cambria, 11.0pt): boolean removed = bookings.removeIf(b -> b.getId().equalsIgnoreCase(id));
+  [68.4,691.0] (Cambria, 11.0pt): if (removed) saveBookings();
+  [68.4,704.1] (Cambria, 11.0pt): return removed;
+  [68.4,717.1] (Cambria, 11.0pt): }
+  [68.4,730.0] (Cambria, 11.0pt): 
+  [68.4,743.1] (Cambria, 11.0pt): private synchronized void saveBookings() {
+  [68.4,756.1] (Cambria, 11.0pt): List<Map<String, Object>> list = new ArrayList<>();
+  [68.4,769.0] (Cambria, 11.0pt): for (Booking b : bookings) list.add(b.toMap());
+=== PAGE 10 ===
+  [68.4,54.0] (Cambria, 11.0pt): String json = JsonUtils.toJson(list);
+  [68.4,66.9] (Cambria, 11.0pt): try {
+  [68.4,80.0] (Cambria, 11.0pt): Files.writeString(Paths.get(BOOKINGS_FILE), json);
+  [68.4,93.0] (Cambria, 11.0pt): } catch (IOException e) {
+  [68.4,105.9] (Cambria, 11.0pt): System.err.println("[DB] Failed saving bookings: " + e.getMessage());
+  [68.4,119.0] (Cambria, 11.0pt): }
+  [68.4,132.0] (Cambria, 11.0pt): }
+  [68.4,144.9] (Cambria, 11.0pt): }
+  [54.0,158.1] (Cambria, 11.0pt): 
+  [54.0,184.8] (Cambria, 11.0pt): Listing: BookingService.java - Business Logic, Tax Invoicing & UPI Processing
+  [68.4,203.3] (Cambria, 11.0pt): // File: src/com/kingpin/hotel/service/BookingService.java
+  [68.4,216.2] (Cambria, 11.0pt): package com.kingpin.hotel.service;
+  [68.4,229.3] (Cambria, 11.0pt): 
+  [68.4,242.3] (Cambria, 11.0pt): import com.kingpin.hotel.dao.DatabaseManager;
+  [68.4,255.2] (Cambria, 11.0pt): import com.kingpin.hotel.model.Booking;
+  [68.4,268.3] (Cambria, 11.0pt): import com.kingpin.hotel.model.Room;
+  [68.4,281.3] (Cambria, 11.0pt): import java.time.LocalDate;
+  [68.4,294.2] (Cambria, 11.0pt): import java.time.format.DateTimeFormatter;
+  [68.4,307.3] (Cambria, 11.0pt): import java.util.*;
+  [68.4,320.3] (Cambria, 11.0pt): 
+  [68.4,333.2] (Cambria, 11.0pt): public class BookingService {
+  [68.4,346.3] (Cambria, 11.0pt): private final DatabaseManager db = DatabaseManager.getInstance();
+  [68.4,359.3] (Cambria, 11.0pt): 
+  [68.4,372.2] (Cambria, 11.0pt): public Map<String, Object> createBooking(Map<String, Object> req) {
+  [68.4,385.3] (Cambria, 11.0pt): Map<String, Object> res = new HashMap<>();
+  [68.4,398.3] (Cambria, 11.0pt): try {
+  [68.4,411.3] (Cambria, 11.0pt): String name = (String) req.getOrDefault("customerName", "Guest");
+  [68.4,424.3] (Cambria, 11.0pt): String email = (String) req.getOrDefault("customerEmail", "");
+  [68.4,437.3] (Cambria, 11.0pt): String phone = (String) req.getOrDefault("customerPhone", "");
+  [68.4,450.3] (Cambria, 11.0pt): int roomId = Integer.parseInt(req.getOrDefault("roomId", "1").toString());
+  [68.4,463.3] (Cambria, 11.0pt): String checkIn = (String) req.getOrDefault("checkIn", LocalDate.now().toString());
+  [68.4,476.3] (Cambria, 11.0pt): String checkOut = (String) req.getOrDefault("checkOut", LocalDate.now().plusDays(1).toString());
+  [68.4,489.3] (Cambria, 11.0pt): int guests = Integer.parseInt(req.getOrDefault("guests", "1").toString());
+  [68.4,502.3] (Cambria, 11.0pt): String method = (String) req.getOrDefault("paymentMethod", "UPI");
+  [68.4,515.3] (Cambria, 11.0pt): 
+  [68.4,528.3] (Cambria, 11.0pt): Room room = db.getRoomById(roomId);
+  [68.4,541.4] (Cambria, 11.0pt): if (room == null) {
+  [68.4,554.3] (Cambria, 11.0pt): res.put("success", false);
+  [68.4,567.3] (Cambria, 11.0pt): res.put("message", "Invalid room selection.");
+  [68.4,580.4] (Cambria, 11.0pt): return res;
+  [68.4,593.3] (Cambria, 11.0pt): }
+  [68.4,606.3] (Cambria, 11.0pt): 
+  [68.4,619.4] (Cambria, 11.0pt): // Financial Breakdown & 18% GST Computation
+  [68.4,632.3] (Cambria, 11.0pt): double basePrice = room.getPrice();
+  [68.4,645.3] (Cambria, 11.0pt): double tax = (roomId == 0) ? 0.0 : Math.round(basePrice * 0.18 * 100.0) / 100.0;
+  [68.4,658.4] (Cambria, 11.0pt): double total = (roomId == 0) ? 0.0 : basePrice + tax;
+  [68.4,671.3] (Cambria, 11.0pt): 
+  [68.4,684.3] (Cambria, 11.0pt): String txId = "KP-" + (10000 + new Random().nextInt(90000));
+  [68.4,697.4] (Cambria, 11.0pt): String dateStr = LocalDate.now().format(DateTimeFormatter.ISO_DATE);
+  [68.4,710.4] (Cambria, 11.0pt): 
+  [68.4,723.3] (Cambria, 11.0pt): Booking booking = new Booking(txId, name, email, phone, roomId, room.getTitle(),
+  [68.4,736.4] (Cambria, 11.0pt): checkIn, checkOut, guests, basePrice, tax, total,
+  [68.4,749.4] (Cambria, 11.0pt): method, "PAID", dateStr);
+  [68.4,762.3] (Cambria, 11.0pt): 
+=== PAGE 11 ===
+  [68.4,54.0] (Cambria, 11.0pt): db.addBooking(booking);
+  [68.4,66.9] (Cambria, 11.0pt): res.put("success", true);
+  [68.4,80.0] (Cambria, 11.0pt): res.put("message", "Booking confirmed successfully!");
+  [68.4,93.0] (Cambria, 11.0pt): res.put("booking", booking.toMap());
+  [68.4,105.9] (Cambria, 11.0pt): } catch (Exception e) {
+  [68.4,119.0] (Cambria, 11.0pt): res.put("success", false);
+  [68.4,132.0] (Cambria, 11.0pt): res.put("message", "Error processing reservation: " + e.getMessage());
+  [68.4,144.9] (Cambria, 11.0pt): }
+  [68.4,158.0] (Cambria, 11.0pt): return res;
+  [68.4,171.0] (Cambria, 11.0pt): }
+  [68.4,183.9] (Cambria, 11.0pt): }
+  [54.0,197.1] (Cambria, 11.0pt): 
+  [54.0,223.8] (Cambria, 11.0pt): Listing: BookingHandler.java - RESTful Endpoint Dispatcher
+  [68.4,242.3] (Cambria, 11.0pt): // File: src/com/kingpin/hotel/handler/BookingHandler.java
+  [68.4,255.2] (Cambria, 11.0pt): package com.kingpin.hotel.handler;
+  [68.4,268.3] (Cambria, 11.0pt): 
+  [68.4,281.3] (Cambria, 11.0pt): import com.kingpin.hotel.service.BookingService;
+  [68.4,294.2] (Cambria, 11.0pt): import com.kingpin.hotel.util.HttpUtils;
+  [68.4,307.3] (Cambria, 11.0pt): import com.kingpin.hotel.util.JsonUtils;
+  [68.4,320.3] (Cambria, 11.0pt): import com.sun.net.httpserver.HttpExchange;
+  [68.4,333.2] (Cambria, 11.0pt): import com.sun.net.httpserver.HttpHandler;
+  [68.4,346.3] (Cambria, 11.0pt): import java.io.IOException;
+  [68.4,359.3] (Cambria, 11.0pt): import java.util.Map;
+  [68.4,372.2] (Cambria, 11.0pt): 
+  [68.4,385.3] (Cambria, 11.0pt): public class BookingHandler implements HttpHandler {
+  [68.4,398.3] (Cambria, 11.0pt): private final BookingService bookingService = new BookingService();
+  [68.4,411.3] (Cambria, 11.0pt): 
+  [68.4,424.3] (Cambria, 11.0pt): @Override
+  [68.4,437.3] (Cambria, 11.0pt): public void handle(HttpExchange exchange) throws IOException {
+  [68.4,450.3] (Cambria, 11.0pt): String method = exchange.getRequestMethod();
+  [68.4,463.3] (Cambria, 11.0pt): String path = exchange.getRequestURI().getPath();
+  [68.4,476.3] (Cambria, 11.0pt): 
+  [68.4,489.3] (Cambria, 11.0pt): if ("OPTIONS".equalsIgnoreCase(method)) {
+  [68.4,502.3] (Cambria, 11.0pt): HttpUtils.sendCorsResponse(exchange);
+  [68.4,515.3] (Cambria, 11.0pt): return;
+  [68.4,528.3] (Cambria, 11.0pt): }
+  [68.4,541.4] (Cambria, 11.0pt): 
+  [68.4,554.3] (Cambria, 11.0pt): if ("/api/bookings/create".equals(path) && "POST".equalsIgnoreCase(method)) {
+  [68.4,567.3] (Cambria, 11.0pt): String body = HttpUtils.readRequestBody(exchange);
+  [68.4,580.4] (Cambria, 11.0pt): Map<String, Object> req = JsonUtils.parseJsonObject(body);
+  [68.4,593.3] (Cambria, 11.0pt): Map<String, Object> res = bookingService.createBooking(req);
+  [68.4,606.3] (Cambria, 11.0pt): HttpUtils.sendJsonResponse(exchange, 201, res);
+  [68.4,619.4] (Cambria, 11.0pt): } else if ("/api/bookings/list".equals(path) && "GET".equalsIgnoreCase(method)) {
+  [68.4,632.3] (Cambria, 11.0pt): Map<String, Object> res = bookingService.getAllBookings();
+  [68.4,645.3] (Cambria, 11.0pt): HttpUtils.sendJsonResponse(exchange, 200, res);
+  [68.4,658.4] (Cambria, 11.0pt): } else {
+  [68.4,671.3] (Cambria, 11.0pt): HttpUtils.sendJsonResponse(exchange, 404, Map.of("error", "Endpoint not found"));
+  [68.4,684.3] (Cambria, 11.0pt): }
+  [68.4,697.4] (Cambria, 11.0pt): }
+  [68.4,710.4] (Cambria, 11.0pt): }
+  [54.0,723.4] (Cambria, 11.0pt): 
+=== PAGE 12 ===
+  [54.0,56.8] (Cambria, 11.0pt): 9. SYSTEM EXECUTION & BUILD PROCEDURES
+  [54.0,78.1] (TimesNewRomanPSMT, 11.0pt): The project includes automated scripts for rapid compilation and execution directly in the Windows and Linux
+  [54.0,92.0] (Cambria, 11.0pt): shell environments without requiring complex IDE setups.
+  [54.0,117.7] (Cambria, 11.0pt): 9.1 Compilation via compile.bat
+  [54.0,137.1] (TimesNewRomanPSMT, 11.0pt): The compilation script creates the binary output folder bin/ and compiles all Java modules using standard
+  [54.0,150.9] (Cambria, 11.0pt): javac with UTF-8 encoding:
+  [54.0,177.7] (Cambria, 11.0pt): Listing: compile.bat - Source Compilation Script
+  [68.4,196.1] (Cambria, 11.0pt): @echo off
+  [68.4,209.1] (Cambria, 11.0pt): if not exist "bin" mkdir bin
+  [68.4,223.7] (TimesNewRomanPSMT, 10.0pt): javac -encoding UTF-8 -d bin -sourcepath src "src\com\kingpin\hotel\KingpinHotelServer.java"
+  [68.4,236.7] (TimesNewRomanPSMT, 10.0pt): "src\com\kingpin\hotel\model\*.java" "src\com\kingpin\hotel\dao\*.java" "src\com\kingpin\hotel\service\*.java"
+  [68.4,248.2] (Cambria, 11.0pt): "src\com\kingpin\hotel\handler\*.java" "src\com\kingpin\hotel\util\*.java"
+  [68.4,261.1] (Cambria, 11.0pt): echo [SUCCESS] Java Compilation Successful! Classes compiled into bin/
+  [54.0,274.2] (Cambria, 11.0pt): 
+  [54.0,300.0] (Cambria, 11.0pt): 9.2 Execution via START_KINGPIN_HOTEL.bat
+  [54.0,319.4] (TimesNewRomanPSMT, 11.0pt): Double-clicking START_KINGPIN_HOTEL.bat automatically starts the Java backend server on port 8000
+  [54.0,333.2] (Cambria, 11.0pt): and launches the default web browser to http://localhost:8000/:
+  [54.0,359.9] (Cambria, 11.0pt): Listing: START_KINGPIN_HOTEL.bat - One-Click Launcher
+  [68.4,378.4] (Cambria, 11.0pt): @echo off
+  [68.4,391.3] (Cambria, 11.0pt): title The Kingpin Hostel - Java Mini Project Launcher
+  [68.4,404.3] (Cambria, 11.0pt): call compile.bat
+  [68.4,417.4] (Cambria, 11.0pt): start "" "http://localhost:8000/"
+  [68.4,430.3] (Cambria, 11.0pt): java -cp bin com.kingpin.hotel.KingpinHotelServer 8000
+  [54.0,443.4] (Cambria, 11.0pt): 
+  [54.0,475.1] (Cambria, 11.0pt): 10. OUTPUT SNAPSHOTS & UI INTERFACE
+  [54.0,496.4] (TimesNewRomanPSMT, 11.0pt): The following snapshots illustrate the complete operational lifecycle of the Kingpin Luxury Resort & Hotel
+  [54.0,510.3] (Cambria, 11.0pt): Management System captured from the active application:
+  [488.6,737.4] (Cambria, 11.0pt): 
+  [159.1,750.8] (Cambria, 11.0pt): Figure 10.1: 7–8 Second 3D Cinematic Website Entrance Animation
+  IMAGE BLOCK bbox=[106.9, 529.9, 488.5, 747.7]
+=== PAGE 13 ===
+  [54.0,54.5] (TimesNewRomanPSMT, 11.0pt): Functional Overview:  Depicts the fullscreen 3D entrance animation featuring the warm golden spark, 130+
+  [54.0,69.0] (TimesNewRomanPSMT, 11.0pt): floating ambient particles on HTML5 Canvas, circular gold ring drawing, and the golden crown emblem with
+  [54.0,82.9] (Cambria, 11.0pt): specular light sweep.
+  [488.6,313.0] (Cambria, 11.0pt): 
+  [163.6,326.5] (Cambria, 11.0pt): Figure 10.2: Grand Royal Luxury Homepage & Navigation Header
+  [54.0,344.9] (TimesNewRomanPSMT, 11.0pt): Functional Overview:  Shows the enlarged obsidian glassmorphism navbar (with gold emblem, Home, 15
+  [54.0,358.8] (Cambria, 11.0pt): Rooms, Our Team, Facilities, and royal action buttons) alongside the sunset hero banner.
+  [488.6,588.9] (Cambria, 11.0pt): 
+  [139.6,602.3] (Cambria, 11.0pt): Figure 10.3: 15 Hand-Crafted Luxury Accommodations & Free Trial Suite (₹0)
+  [54.0,620.7] (TimesNewRomanPSMT, 11.0pt): Functional Overview:  Illustrates the responsive room showcase displaying luxury suites with amenities,
+  [54.0,634.6] (Cambria, 11.0pt): dynamic pricing badges, and the special ₹0 Free Trial Room 000 for instant reservation testing.
+  IMAGE BLOCK bbox=[106.9, 105.6, 488.5, 323.4]
+  IMAGE BLOCK bbox=[106.9, 381.5, 488.5, 599.2]
+=== PAGE 14 ===
+  [488.6,261.4] (Cambria, 11.0pt): 
+  [149.7,274.8] (Cambria, 11.0pt): Figure 10.4: Digital Tax Invoicing & Dynamic UPI QR Payment Workflow
+  [54.0,293.2] (TimesNewRomanPSMT, 11.0pt): Functional Overview:  Demonstrates the automatic bill generation modal featuring guest details, room
+  [54.0,307.2] (Cambria, 11.0pt): metadata, 18% GST (CGST 9% + SGST 9%) tax breakdown, and instant UPI QR code settlement.
+  [488.6,537.2] (Cambria, 11.0pt): 
+  [139.8,550.7] (Cambria, 11.0pt): Figure 10.5: Secure Administrative Control Portal & Live Room Management
+  [54.0,569.1] (TimesNewRomanPSMT, 11.0pt): Functional Overview:  Shows the admin command center (authenticated via SARKAR / sarkar07) displaying
+  [54.0,583.0] (Cambria, 11.0pt): real-time revenue analytics, room availability status, and administrative toggle controls.
+  IMAGE BLOCK bbox=[106.9, 54.0, 488.5, 271.8]
+  IMAGE BLOCK bbox=[106.9, 329.8, 488.5, 547.6]
+=== PAGE 15 ===
+  [488.6,261.4] (Cambria, 11.0pt): 
+  [133.7,274.8] (Cambria, 11.0pt): Figure 10.6: Live Customer Reservation Roster & Duplicate-Free Record Control
+  [54.0,293.2] (TimesNewRomanPSMT, 11.0pt): Functional Overview:  Depicts the administrative booking roster verifying zero duplicates, guest contact
+  [54.0,307.2] (Cambria, 11.0pt): details, transaction IDs, payment statuses, and instant delete/cancel controls.
+  [54.0,338.6] (Cambria, 11.0pt): 11. OUTPUT ANALYSIS & EVALUATION
+  [54.0,360.1] (TimesNewRomanPSMT, 11.0pt): Comprehensive testing was conducted across functional, performance, financial, and security dimensions to
+  [54.0,373.9] (Cambria, 11.0pt): validate system integrity:
+  [54.0,392.5] (ArialMT, 11.0pt): •
+  [72.0,393.8] (TimesNewRomanPSMT, 11.0pt): Zero-Framework Server Latency:  The pure Java SE HttpServer responded to REST API queries
+  [72.0,408.4] (TimesNewRomanPSMT, 11.0pt): (/api/rooms, /api/bookings/list) with an average response time of less than 3.5 milliseconds on local
+  [72.0,422.3] (Cambria, 11.0pt): loopback testing.
+  [54.0,437.1] (ArialMT, 11.0pt): •
+  [72.0,438.3] (TimesNewRomanPSMT, 11.0pt): Duplicate Prevention:  Simulated multiple concurrent POST requests for identical room IDs and
+  [72.0,452.2] (Cambria, 11.0pt): confirmed that DatabaseManager.addBooking() filters out duplicate transaction IDs with 100% reliability.
+  [54.0,466.9] (ArialMT, 11.0pt): •
+  [72.0,468.2] (TimesNewRomanPSMT, 11.0pt): Tax Computation Precision:  Verified accurate 18% GST (9% CGST + 9% SGST) calculation across
+  [72.0,482.1] (Cambria, 11.0pt): standard rooms, high-tier presidential suites, and ₹0 trial bookings without fractional rounding drift.
+  [54.0,496.8] (ArialMT, 11.0pt): •
+  [72.0,498.1] (TimesNewRomanPSMT, 11.0pt): Cross-Platform Client Responsiveness:  Tested across Microsoft Edge, Google Chrome, and Firefox;
+  [72.0,511.9] (Cambria, 11.0pt): verified fluid 60 FPS animation rendering for the HTML5 Canvas particle engine.
+  [54.0,543.5] (Cambria, 11.0pt): 12. ADVANTAGES, APPLICATIONS & LIMITATIONS
+  [54.0,571.3] (Cambria, 11.0pt): 12.1 Key Advantages
+  [54.0,590.2] (ArialMT, 11.0pt): •
+  [72.0,591.5] (TimesNewRomanPSMT, 11.0pt): 100% Pure Java SE Footprint:  No complex Python, Node.js, Maven, or Gradle dependencies; runs
+  [72.0,605.5] (Cambria, 11.0pt): natively on any system with a standard JDK.
+  [54.0,620.1] (ArialMT, 11.0pt): •
+  [72.0,621.3] (TimesNewRomanPSMT, 11.0pt): Modern Aesthetic Glassmorphism:  Delivers a luxurious visual experience matching high-end
+  [72.0,635.3] (Cambria, 11.0pt): commercial hospitality platforms.
+  [54.0,650.0] (ArialMT, 11.0pt): •
+  [72.0,651.2] (TimesNewRomanPSMT, 11.0pt): Integrated UPI & Invoicing:  Full financial transparency with automated tax invoice generation and UPI
+  [72.0,665.2] (Cambria, 11.0pt): payment support.
+  [54.0,679.8] (ArialMT, 11.0pt): •
+  [72.0,681.1] (TimesNewRomanPSMT, 11.0pt): Dual Portal Access:  Seamless guest room booking alongside a protected administrative management
+  [72.0,695.1] (Cambria, 11.0pt): console.
+  [54.0,720.8] (Cambria, 11.0pt): 12.2 Practical Applications
+  [54.0,739.6] (ArialMT, 11.0pt): •
+  [72.0,740.2] (Cambria, 11.0pt): Boutique Hotels & Luxury Resorts:  Direct reservation handling and guest check-in automation.
+  [54.0,754.9] (ArialMT, 11.0pt): •
+  [72.0,755.5] (Cambria, 11.0pt): Premium Hostels & Student Living:  Room allocation, monthly billing, and resident tracking.
+  IMAGE BLOCK bbox=[106.9, 54.0, 488.5, 271.8]
+=== PAGE 16 ===
+  [54.0,53.9] (ArialMT, 11.0pt): •
+  [72.0,55.2] (TimesNewRomanPSMT, 11.0pt): Academic Demonstrations:  Exemplary model for Object-Oriented Software Engineering and Java Full-
+  [72.0,69.2] (Cambria, 11.0pt): Stack curriculum.
+  [54.0,94.9] (Cambria, 11.0pt): 12.3 System Limitations
+  [54.0,113.7] (ArialMT, 11.0pt): •
+  [72.0,115.0] (TimesNewRomanPSMT, 11.0pt): Flat File Storage:  Currently uses JSON files; high enterprise scalability would benefit from Relational
+  [72.0,129.0] (Cambria, 11.0pt): Database (MySQL/PostgreSQL) integration.
+  [54.0,143.6] (ArialMT, 11.0pt): •
+  [72.0,144.9] (TimesNewRomanPSMT, 11.0pt): Simulated Payment Webhooks:  UPI payments are verified in-session without direct banking webhook
+  [72.0,158.9] (Cambria, 11.0pt): callbacks.
+  [54.0,190.4] (Cambria, 11.0pt): 13. FURTHER DEVELOPMENT & FUTURE ENHANCEMENTS
+  [54.0,211.2] (ArialMT, 11.0pt): •
+  [72.0,212.4] (TimesNewRomanPSMT, 11.0pt): Relational Database Migration:  Integrate JDBC connection pooling with MySQL / PostgreSQL for
+  [72.0,226.3] (Cambria, 11.0pt): enterprise data scalability.
+  [54.0,241.1] (ArialMT, 11.0pt): •
+  [72.0,242.3] (TimesNewRomanPSMT, 11.0pt): Live Payment Gateway Webhooks:  Incorporate Razorpay or Stripe webhooks for instant automated
+  [72.0,256.2] (Cambria, 11.0pt): bank transaction verification.
+  [54.0,271.0] (ArialMT, 11.0pt): •
+  [72.0,272.2] (TimesNewRomanPSMT, 11.0pt): Automated SMS & Email Confirmations:  Integrate JavaMail API and Twilio SMS to dispatch instant
+  [72.0,286.1] (Cambria, 11.0pt): booking confirmation vouchers.
+  [54.0,300.8] (ArialMT, 11.0pt): •
+  [72.0,301.4] (Cambria, 11.0pt): Mobile Application Integration:  Expose secure REST APIs to Android and iOS mobile clients.
+  [54.0,333.0] (Cambria, 11.0pt): 14. CONCLUSION
+  [54.0,354.3] (TimesNewRomanPSMT, 11.0pt): The Hotel Reservation System was successfully conceptualized, engineered, tested, and documented as a
+  [54.0,368.8] (TimesNewRomanPSMT, 11.0pt): 100% Pure Java Mini Project. The system seamlessly demonstrates how core Object-Oriented Programming
+  [54.0,383.5] (TimesNewRomanPSMT, 11.0pt): concepts, multi-threaded Java server architecture, and custom JSON persistence can be unified with modern
+  [54.0,397.3] (Cambria, 11.0pt): responsive web interfaces to create a powerful, production-grade hospitality management platform.
+  [54.0,416.5] (TimesNewRomanPSMT, 11.0pt): The application satisfies all academic and practical requirements, including real-time room reservations,
+  [54.0,431.1] (TimesNewRomanPSMT, 11.0pt): automated 18% GST tax invoicing, UPI payments, administrative inventory control, and celebratory user
+  [54.0,445.0] (Cambria, 11.0pt): interaction workflows, providing a strong foundation for future commercial enhancements.

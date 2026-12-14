@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>ShanKart - India's Favourite Shopping Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        :root{--primary:#f97316;--primary-dark:#ea580c;--secondary:#1e293b;--accent:#3b82f6}
+        body{font-family:'Segoe UI',sans-serif;background:#f8fafc}
+        .navbar-brand span{color:var(--primary);font-weight:800;font-size:1.7rem}
+        .navbar-brand sup{color:var(--accent);font-size:.6rem}
+        .btn-primary{background:var(--primary);border-color:var(--primary)}
+        .btn-primary:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+        .product-card{border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:.3s;overflow:hidden}
+        .product-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+        .product-card img{height:200px;object-fit:cover;width:100%}
+        .badge-hot{background:var(--primary)}
+        .badge-new{background:var(--accent)}
+        .badge-sale{background:#10b981}
+        footer{background:var(--secondary);color:#cbd5e1}
+        .cart-badge{background:var(--primary);color:#fff;border-radius:50%;padding:0 6px;font-size:.7rem;position:relative;top:-8px}
+    </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:var(--secondary)">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+            <span>Shan<span style="color:#3b82f6">Kart</span></span><sup>™</sup>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <form class="d-flex mx-auto" th:action="@{/products}" method="get" style="width:40%">
+                <input class="form-control me-2" type="search" name="search" placeholder="Search products…" th:value="${searchQuery}"/>
+                <button class="btn btn-outline-warning" type="submit"><i class="fa fa-search"></i></button>
+            </form>
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/products}"><i class="fa fa-store me-1"></i>Products</a>
+                </li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <a class="nav-link" th:href="@{/wishlist}">
+                        <i class="fa fa-heart"></i>
+                        <span class="cart-badge" th:text="${wishlistCount}">0</span>
+                    </a>
+                </li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <a class="nav-link" th:href="@{/cart}">
+                        <i class="fa fa-shopping-cart"></i>
+                        <span class="cart-badge" th:text="${cartCount}">0</span>
+                    </a>
+                </li>
+                <li class="nav-item" th:if="${userId != null}">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fa fa-user-circle me-1"></i><span th:text="${userName}">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" th:href="@{/profile}"><i class="fa fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" th:href="@{/orders}"><i class="fa fa-box me-2"></i>My Orders</a></li>
+                            <li><hr class="dropdown-divider"/></li>
+                            <li><a class="dropdown-item text-danger" th:href="@{/logout}"><i class="fa fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item" th:if="${userId == null}">
+                    <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Login</a>
+                </li>
+                <li class="nav-item" th:if="${userId == null}">
+                    <a class="btn btn-warning btn-sm" th:href="@{/register}">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ALERTS -->
+<div class="container mt-2" th:if="${success != null}">
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fa fa-check-circle me-2"></i><span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
+<div class="container mt-2" th:if="${error != null}">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fa fa-exclamation-circle me-2"></i><span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
